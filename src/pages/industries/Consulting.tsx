@@ -71,7 +71,7 @@ const solutions = [
 
 const partnerBenefits = [
   'Access to 1,500+ skilled GIS and IT professionals',
-  'Flexible engagement models — project, staff aug, managed services',
+  'Flexible engagement models  project, staff aug, managed services',
   'Global delivery capabilities across 25+ countries',
   'Proven track record with Fortune 500 clients',
   'Competitive pricing with quality assurance',

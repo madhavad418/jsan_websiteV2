@@ -23,7 +23,7 @@ export default function Work() {
         title="Operational capability, demonstrated."
         description={
           <>
-            Programmes JSAN runs end to end — mobilisation through validated delivery. Shown{' '}
+            Programmes JSAN runs end to end  mobilisation through validated delivery. Shown{' '}
             <strong className="font-semibold text-white">anonymised</strong> where client naming
             permission is not yet in place.
           </>

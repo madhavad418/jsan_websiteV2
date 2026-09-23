@@ -12,7 +12,7 @@ export type PageMeta = { title: string; description: string }
 
 export const SITE_TITLE = 'JSAN | Global Geospatial, Field Operations & Technology Partner'
 export const SITE_DESCRIPTION =
-  'JSAN supports global mapping, mobility, telecom and infrastructure programs — from field mobilisation and data collection through engineering, GeoAI, quality assurance and managed operations.'
+  'JSAN supports global mapping, mobility, telecom and infrastructure programs  from field mobilisation and data collection through engineering, GeoAI, quality assurance and managed operations.'
 
 export const staticPageMeta: Record<string, PageMeta> = {
   '/': { title: SITE_TITLE, description: SITE_DESCRIPTION },
@@ -28,11 +28,11 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/careers': {
     title: 'Careers at JSAN | Field, Geospatial & Technology Roles',
-    description: 'Join a global team shaping the future of geospatial technology — in the field, in the office and everywhere the work takes us. Browse open roles at JSAN.',
+    description: 'Join a global team shaping the future of geospatial technology  in the field, in the office and everywhere the work takes us. Browse open roles at JSAN.',
   },
   '/insights': {
     title: 'Insights & News | JSAN',
-    description: 'Field perspectives on geospatial intelligence, mapping, telecom and digital engineering, alongside JSAN company news — newest first.',
+    description: 'Field perspectives on geospatial intelligence, mapping, telecom and digital engineering, alongside JSAN company news  newest first.',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | JSAN',
@@ -42,7 +42,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   // Capabilities hub
   '/capabilities': {
     title: 'Capabilities | JSAN',
-    description: 'Connected capability pillars run as one operating model — from mobilising crews in the field to the systems your teams work in every day.',
+    description: 'Connected capability pillars run as one operating model  from mobilising crews in the field to the systems your teams work in every day.',
   },
 
   // LiDAR application products: Road Asset Intelligence, Pavement Intelligence and
@@ -50,7 +50,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   // #lidar-pavement-intelligence, #jsan-lidar-viewer-360), so the page title names them.
   '/capabilities/lidar-3d-application-development': {
     title: 'LiDAR Road Asset, Pavement & Viewer 360 Applications | JSAN',
-    description: 'LiDAR hosting and viewing, Road Asset Intelligence, Pavement Intelligence (PCI and PASER) and JSAN LiDAR Viewer 360 — turning point clouds into decisions.',
+    description: 'LiDAR hosting and viewing, Road Asset Intelligence, Pavement Intelligence (PCI and PASER) and JSAN LiDAR Viewer 360  turning point clouds into decisions.',
   },
 
   // Industries
@@ -60,7 +60,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/industries/mapping-location-platforms': {
     title: 'Mapping & Location Platforms | JSAN',
-    description: 'Map data that stays current, country after country — local freshness, verifiable coverage and fast mobilisation for map, navigation and location-data providers.',
+    description: 'Map data that stays current, country after country  local freshness, verifiable coverage and fast mobilisation for map, navigation and location-data providers.',
   },
   '/industries/autonomous-mobility': {
     title: 'Autonomous Mobility | JSAN',
@@ -90,7 +90,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   // Products
   '/products': {
     title: 'Products | JSAN In-House Platforms',
-    description: 'Platforms JSAN built because its own operations needed them — run live on JSAN programmes before they are offered to anyone else.',
+    description: 'Platforms JSAN built because its own operations needed them  run live on JSAN programmes before they are offered to anyone else.',
   },
   '/in-house-apps': {
     title: 'In-House Apps | JSAN',
@@ -98,7 +98,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/products/fleet-intelligence': {
     title: 'JSAN ATLAS Ops | Fleet Intelligence Platform',
-    description: 'JSAN ATLAS Ops matches every kilometre driven to the road it belongs to, showing how much of the contracted network is finished — with no driver input.',
+    description: 'JSAN ATLAS Ops matches every kilometre driven to the road it belongs to, showing how much of the contracted network is finished  with no driver input.',
   },
   '/products/geodiscover': {
     title: 'JSAN GeoDiscover | POI Coverage Comparison',
@@ -204,7 +204,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/services/pole-asset-intelligence': {
     title: 'Pole & Asset Intelligence | JSAN',
-    description: 'Know every pole, everything attached to it, and whether it can carry one more — survey, attachment inventory and loading analysis.',
+    description: 'Know every pole, everything attached to it, and whether it can carry one more  survey, attachment inventory and loading analysis.',
   },
   '/services/smart-fiber-planning': {
     title: 'Smart Fiber Planning | JSAN',
@@ -246,11 +246,11 @@ export const staticPageMeta: Record<string, PageMeta> = {
   // Basemap, POI & annotation sub-services
   '/services/basemap-poi-annotation/basemap-production': {
     title: 'Basemap Production & Maintenance | JSAN',
-    description: 'Core map layers — roads, buildings, land use, hydrography and boundaries — compiled from imagery, LiDAR and field sources and kept up to date.',
+    description: 'Core map layers  roads, buildings, land use, hydrography and boundaries  compiled from imagery, LiDAR and field sources and kept up to date.',
   },
   '/services/basemap-poi-annotation/poi-operations': {
     title: 'POI Data Operations | JSAN',
-    description: 'A governed POI lifecycle — sourced, normalised, matched, field-validated and delivered with evidence — so places data stays fresh and trustworthy.',
+    description: 'A governed POI lifecycle  sourced, normalised, matched, field-validated and delivered with evidence  so places data stays fresh and trustworthy.',
   },
   '/services/basemap-poi-annotation/annotation': {
     title: 'Map & Imagery Annotation | JSAN',
@@ -278,7 +278,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/services/data-center-lifecycle/corrective-maintenance': {
     title: 'Corrective Maintenance | Data Center Support | JSAN',
-    description: 'A governed restoration process — detect, diagnose, plan, repair, validate and improve — across compute, storage, network, power and facilities.',
+    description: 'A governed restoration process  detect, diagnose, plan, repair, validate and improve  across compute, storage, network, power and facilities.',
   },
   '/services/data-center-lifecycle/power-facility': {
     title: 'Power & Facility Support | JSAN',
@@ -362,7 +362,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/services/staffing-solutions/executive-search': {
     title: 'Executive Search | JSAN',
-    description: 'Find senior technology leaders — CTOs, CIOs and heads of engineering and transformation — to drive organisational change.',
+    description: 'Find senior technology leaders  CTOs, CIOs and heads of engineering and transformation  to drive organisational change.',
   },
 
   // Smart fiber planning sub-services
@@ -398,7 +398,7 @@ export const staticPageMeta: Record<string, PageMeta> = {
   },
   '/services/geospatial/asset-management': {
     title: 'Geospatial Asset Management | JSAN',
-    description: 'Track, visualise and maintain physical infrastructure — from utility poles and pipelines to fleets and facilities — using location data.',
+    description: 'Track, visualise and maintain physical infrastructure  from utility poles and pipelines to fleets and facilities  using location data.',
   },
   '/services/geospatial/ai-ml-detection': {
     title: 'AI & ML Feature Detection | JSAN',

@@ -57,7 +57,7 @@ export default function NewsUpdates() {
           <label className="block text-sm font-medium">Publication date<input required type="date" className={field} value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} /></label>
           <label className="block text-sm font-medium">Link to a page on this website<input required maxLength={500} className={field} placeholder="/news/jsan-atlas-ops" value={draft.href} onChange={(e) => setDraft({ ...draft, href: e.target.value })} /></label>
           <p className="text-xs text-gray-500">Use an existing page, such as /insights, /work or a published article. This creates a ticker announcement, not a new article page.</p>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={draft.published} onChange={(e) => setDraft({ ...draft, published: e.target.checked })} />Published — show in the news ticker</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={draft.published} onChange={(e) => setDraft({ ...draft, published: e.target.checked })} />Published  show in the news ticker</label>
           <p className="text-xs text-gray-500">Unchecked updates remain drafts. Future-dated published updates appear on their publication date (UTC).</p>
           <div className="flex gap-3"><button disabled={busy || !draft.title.trim()} className={`${button} bg-[#0050a9] text-white`}>{busy ? 'Saving…' : 'Save update'}</button><button type="button" disabled={busy} className={`${button} bg-gray-100 text-gray-700`} onClick={() => setDraft(null)}>Cancel</button></div>
         </form>

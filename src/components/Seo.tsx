@@ -206,7 +206,7 @@ export default function Seo() {
       url: SITE,
       logo: `${SITE}/footer-logo.png`,
       description:
-        'JSAN supports global mapping, mobility, telecom and infrastructure programs — from field mobilisation and data collection through engineering, GeoAI, quality assurance and managed operations.',
+        'JSAN supports global mapping, mobility, telecom and infrastructure programs  from field mobilisation and data collection through engineering, GeoAI, quality assurance and managed operations.',
       email: 'info@jsanconsulting.com',
       sameAs: [
         'https://www.linkedin.com/company/jsan-consulting-group/',

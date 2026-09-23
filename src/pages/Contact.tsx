@@ -206,7 +206,7 @@ export default function Contact() {
             </p>
             <p className="mb-7 max-w-lg text-lg leading-relaxed text-gray-600">
               Whether you have a question about our services, want to explore partnership opportunities,
-              or need expert guidance on your next project — we're here to help.
+              or need expert guidance on your next project  we're here to help.
             </p>
 
             <div className="mb-7 flex flex-wrap gap-x-8 gap-y-3">
@@ -514,7 +514,7 @@ export default function Contact() {
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
             <div className="flex items-center justify-center gap-2 text-gray-600 max-w-2xl">
               <MapPin className="w-5 h-5 text-[#0050a9] flex-shrink-0" />
-              <span className="font-medium">Global Headquarters — Profile West, 950 Great West Road, Brentford, Middlesex, TW8 9ES, United Kingdom</span>
+              <span className="font-medium">Global Headquarters  Profile West, 950 Great West Road, Brentford, Middlesex, TW8 9ES, United Kingdom</span>
             </div>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Profile+West%2C+950+Great+West+Road%2C+Brentford%2C+Middlesex%2C+TW8+9ES%2C+United+Kingdom"

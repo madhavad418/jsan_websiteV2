@@ -67,7 +67,7 @@ const pillarCards = [
   {
     icon: MapPin,
     title: 'Location Intelligence',
-    description: 'End-to-end location intelligence — from data capture and enhancement to advanced analytics and custom platform development.',
+    description: 'End-to-end location intelligence  from data capture and enhancement to advanced analytics and custom platform development.',
     link: '/services/location-intelligence',
     color: '#0050a9',
     image: '/pillars/location-intelligence.webp',
@@ -75,7 +75,7 @@ const pillarCards = [
   {
     icon: Network,
     title: 'Telecom Network Intelligence',
-    description: 'Spatial intelligence for modern telecom networks — RF propagation, 5G small-cell siting, tower and fiber asset mapping, and real-time network analytics.',
+    description: 'Spatial intelligence for modern telecom networks  RF propagation, 5G small-cell siting, tower and fiber asset mapping, and real-time network analytics.',
     link: '/services/telecom-network-intelligence',
     color: '#0891b2',
     image: '/pillars/utility-network.webp',
@@ -382,7 +382,7 @@ export default function About() {
             Our Strategic Pillars
           </h2>
           <p className="text-gray-600 text-base lg:text-lg max-w-2xl mx-auto">
-            Five integrated practices that power how we deliver value — from intelligence and engineering to talent and governance.
+            Five integrated practices that power how we deliver value  from intelligence and engineering to talent and governance.
           </p>
         </div>
 

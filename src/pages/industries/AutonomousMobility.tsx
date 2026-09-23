@@ -33,7 +33,7 @@ export default function AutonomousMobility() {
         {
           title: 'Scale needs crews, not just tools',
           description:
-            'Covering a metro area repeatedly means vehicles, drivers, dispatch, maintenance and safety compliance — an operational problem before it is a data one.',
+            'Covering a metro area repeatedly means vehicles, drivers, dispatch, maintenance and safety compliance  an operational problem before it is a data one.',
         },
       ]}
       journey={[
@@ -71,7 +71,7 @@ export default function AutonomousMobility() {
           stage: 'Fleet',
           title: 'Run the vehicles as an operation',
           description:
-            'Vehicle and sensor rigs, drivers and operators, dispatch, tracking, maintenance and compliance — managed against route and coverage targets, not ad hoc.',
+            'Vehicle and sensor rigs, drivers and operators, dispatch, tracking, maintenance and compliance  managed against route and coverage targets, not ad hoc.',
           icon: Truck,
           image: '/pillars/live_tracking.webp',
           imageAlt: 'Managed collection and test fleet with sensor rigs',

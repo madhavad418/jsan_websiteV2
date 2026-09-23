@@ -165,7 +165,7 @@ export default function Manufacturing() {
                 The Future of Manufacturing is Digital
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                Manufacturing is being transformed by Industry 4.0 technologies — IoT, AI, robotics, and advanced analytics. Companies that embrace digital transformation gain significant competitive advantages.
+                Manufacturing is being transformed by Industry 4.0 technologies  IoT, AI, robotics, and advanced analytics. Companies that embrace digital transformation gain significant competitive advantages.
               </p>
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
                 JSAN helps manufacturers implement smart factory solutions, optimize supply chains, and achieve operational excellence through data-driven decision making.

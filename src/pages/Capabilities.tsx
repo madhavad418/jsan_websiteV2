@@ -38,7 +38,7 @@ export default function Capabilities() {
           <>
             Connected capability pillars, run as{' '}
             <strong className="font-semibold text-white">one operating model</strong> rather than
-            separate suppliers — from mobilising crews in the field to the systems your teams work in
+            separate suppliers  from mobilising crews in the field to the systems your teams work in
             every day.
           </>
         }

@@ -48,7 +48,7 @@ const products = [
     name: 'JSAN GeoDiscover',
     label: 'Cross-Provider POI Discovery',
     status: 'LIVE',
-    description: 'Compares point-of-interest coverage across independent map providers and shows what each one is missing, with every finding backed by evidence — configured to your geography and categories.',
+    description: 'Compares point-of-interest coverage across independent map providers and shows what each one is missing, with every finding backed by evidence  configured to your geography and categories.',
     image: '/pillars/geodiscover.webp',
     features: ['Dual-Provider Sweep', 'Evidence Tiers', 'Cost Guardrails', 'Audited Workbook'],
     learnMoreUrl: '/products/geodiscover',
@@ -76,7 +76,7 @@ export default function InHouseApps() {
             Built In-House.<br />Proven in Production.
           </h1>
           <p className="text-white/80 text-lg md:text-xl lg:text-2xl leading-relaxed mb-10 max-w-3xl">
-            Real-world applications developed, deployed, and operated by our team — powering enterprises across the globe.
+            Real-world applications developed, deployed, and operated by our team  powering enterprises across the globe.
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 max-w-2xl">
             {[

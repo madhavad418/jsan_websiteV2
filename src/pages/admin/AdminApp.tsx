@@ -262,7 +262,7 @@ function BlockEditor({ drafts, setDrafts }: { drafts: Draft[]; setDrafts: React.
           onRemove={() => remove(i)}
         />
       ))}
-      {drafts.length === 0 && <p className="text-sm text-gray-400 italic">No content yet — add a block below.</p>}
+      {drafts.length === 0 && <p className="text-sm text-gray-400 italic">No content yet  add a block below.</p>}
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <span className="text-xs text-gray-400 mr-1">Add block:</span>
@@ -304,7 +304,7 @@ function BlogForm({ initial, onSaved, onCancel }: { initial: Blog | null; onSave
       await saveBlog({ ...f, slug, content: draftsToContent(drafts) })
       onSaved()
     } catch {
-      setErr('Save failed — are you still logged in?')
+      setErr('Save failed  are you still logged in?')
     } finally { setBusy(false) }
   }
 
@@ -357,7 +357,7 @@ function JobForm({ initial, onSaved, onCancel }: { initial: Job | null; onSaved:
       await saveJob({ ...f, id, requirements: linesToArr(reqs), qualifications: linesToArr(quals), benefits: linesToArr(bens) })
       onSaved()
     } catch {
-      setErr('Save failed — are you still logged in?')
+      setErr('Save failed  are you still logged in?')
     } finally { setBusy(false) }
   }
 
@@ -381,7 +381,7 @@ function JobForm({ initial, onSaved, onCancel }: { initial: Job | null; onSaved:
         <div><label className={label}>Qualifications (one per line)</label><textarea className={`${input} text-sm`} rows={8} value={quals} onChange={(e) => setQuals(e.target.value)} /></div>
         <div><label className={label}>What We Offer (one per line)</label><textarea className={`${input} text-sm`} rows={8} value={bens} onChange={(e) => setBens(e.target.value)} /></div>
       </div>
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!f.filled} onChange={(e) => set('filled', e.target.checked)} /> Mark as filled — job stays visible but stops accepting applications</label>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!f.filled} onChange={(e) => set('filled', e.target.checked)} /> Mark as filled  job stays visible but stops accepting applications</label>
       <div className="flex gap-3">
         <button disabled={busy || !f.title} onClick={save} className={`${btn} bg-[#0050a9] text-white hover:bg-[#003d80] disabled:opacity-50`}>{busy ? 'Saving…' : 'Save'}</button>
         <button onClick={onCancel} className={`${btn} bg-gray-200 text-gray-700 hover:bg-gray-300`}>Cancel</button>

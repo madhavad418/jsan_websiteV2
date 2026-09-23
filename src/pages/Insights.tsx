@@ -159,7 +159,7 @@ export default function Insights() {
             </h1>
             <p className="max-w-2xl text-[15px] leading-relaxed text-white/75 sm:text-lg">
               Field perspectives on geospatial intelligence, digital transformation and
-              enterprise innovation, alongside company news — in one place, newest first.
+              enterprise innovation, alongside company news  in one place, newest first.
             </p>
           </div>
         </div>

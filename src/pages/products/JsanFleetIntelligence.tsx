@@ -529,7 +529,7 @@ export default function JsanFleetIntelligence() {
               </h2>
               <p className="t-body mb-8 text-gray-600">
                 A client&rsquo;s network is reviewed before it is used, not after. The review answers
-                the questions that are cheap now and expensive in three months — whether the
+                the questions that are cheap now and expensive in three months  whether the
                 identifiers are unique, how much of the network sits outside the agreed boundary, and
                 which areas carry priority. Somebody signs that review off before a single road is
                 committed to the programme.

@@ -43,7 +43,7 @@ function snippet(text) {
   if (t.length <= 160) return t
   const sentence = t.slice(0, 160).match(/^(.*[.!?])\s/)
   if (sentence && sentence[1].length >= 80) return sentence[1]
-  return t.slice(0, 157).replace(/[\s,;:—–-]+\S*$/, '') + '…'
+  return t.slice(0, 157).replace(/[\s,;:–-]+\S*$/, '') + '…'
 }
 
 const { staticPageMeta } = await importData('src/data/staticPageMeta.ts')

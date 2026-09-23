@@ -29,14 +29,14 @@ const subServiceData: SubServiceData[] = [
     title: 'Basemap Production & Maintenance',
     subtitle: 'Accurate, Current Foundational Map Layers',
     description:
-      'We compile and maintain the core map layers — road and transport networks, buildings, land use, hydrography and administrative boundaries — from imagery, LiDAR, field and authoritative sources, conflated into one consistent basemap and kept continuously up to date.',
+      'We compile and maintain the core map layers  road and transport networks, buildings, land use, hydrography and administrative boundaries  from imagery, LiDAR, field and authoritative sources, conflated into one consistent basemap and kept continuously up to date.',
     bgImage: '/pillars/geospatial-solutions.webp',
     advantages: [
       { icon: Layers, text: 'Road, transport, building, land-use and boundary layers' },
       { icon: Map, text: 'Compiled from imagery, LiDAR, field and authoritative sources' },
       { icon: GitMerge, text: 'Multi-source conflation into one consistent basemap' },
       { icon: RefreshCw, text: 'Continuous updates and imagery-driven change detection' },
-      { icon: ShieldCheck, text: 'Multi-stage QA — positional accuracy and topology' },
+      { icon: ShieldCheck, text: 'Multi-stage QA  positional accuracy and topology' },
     ],
     idealFor: ['Map & navigation providers', 'Government mapping agencies', 'Smart-city programs', 'Utilities & infrastructure', 'Location-data businesses'],
     businessImpact: [
@@ -61,10 +61,10 @@ const subServiceData: SubServiceData[] = [
     title: 'POI Data Operations',
     subtitle: 'Evidence, Freshness & Duplicate Control at Scale',
     description:
-      'A defensible POI lifecycle — sourced, normalized, matched, field-validated and delivered with evidence — so your places data stays fresh, deduplicated and trustworthy. Not just sourcing volume, but a governed program from discovery through change management.',
+      'A defensible POI lifecycle  sourced, normalized, matched, field-validated and delivered with evidence  so your places data stays fresh, deduplicated and trustworthy. Not just sourcing volume, but a governed program from discovery through change management.',
     bgImage: '/pillars/data-capture.webp',
     advantages: [
-      { icon: Search, text: 'Multi-source discovery — official sites, directories, field leads' },
+      { icon: Search, text: 'Multi-source discovery  official sites, directories, field leads' },
       { icon: Layers, text: 'Normalization of name, address, coordinates, category and language variants' },
       { icon: GitMerge, text: 'Deduplication, alternate-name matching and confidence scoring' },
       { icon: CheckCircle, text: 'Field/app verification, source recency and peer review' },
@@ -93,13 +93,13 @@ const subServiceData: SubServiceData[] = [
     title: 'Map & Imagery Annotation',
     subtitle: 'Structured Training & Map-Update Data',
     description:
-      'Controlled-ontology annotation of imagery and map features — bounding boxes, classes, OCR and semantic segmentation — with reviewer calibration and QC-on-QC, producing traceable AI training data and map-update signals.',
+      'Controlled-ontology annotation of imagery and map features  bounding boxes, classes, OCR and semantic segmentation  with reviewer calibration and QC-on-QC, producing traceable AI training data and map-update signals.',
     bgImage: '/pillars/data-analytics-ai.webp',
     advantages: [
-      { icon: Layers, text: 'Map features — signs, signals, lanes, road furniture and attributes' },
-      { icon: Cpu, text: 'AI training data — bounding boxes, classes, OCR and gold sets' },
-      { icon: ShieldCheck, text: 'Quality system — calibration, ambiguity rules and QC-on-QC' },
-      { icon: Database, text: 'Governed data — lineage, versioned taxonomy and privacy-safe handling' },
+      { icon: Layers, text: 'Map features  signs, signals, lanes, road furniture and attributes' },
+      { icon: Cpu, text: 'AI training data  bounding boxes, classes, OCR and gold sets' },
+      { icon: ShieldCheck, text: 'Quality system  calibration, ambiguity rules and QC-on-QC' },
+      { icon: Database, text: 'Governed data  lineage, versioned taxonomy and privacy-safe handling' },
       { icon: PenTool, text: 'Reviewer consensus and traceable training examples' },
     ],
     idealFor: ['Map & navigation providers', 'Autonomous & ADAS teams', 'Computer-vision / ML teams', 'Geospatial AI programs', 'HD-map producers'],

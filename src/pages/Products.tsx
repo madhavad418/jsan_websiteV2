@@ -78,7 +78,7 @@ const liveProducts = [
     name: 'JSAN GeoDiscover',
     slug: '/products/geodiscover',
     category: 'Cross-Provider POI Discovery',
-    description: 'Compares point-of-interest coverage across independent map providers and shows what each one is missing, with every finding backed by evidence — configured to your geography and categories.',
+    description: 'Compares point-of-interest coverage across independent map providers and shows what each one is missing, with every finding backed by evidence  configured to your geography and categories.',
     features: [
       { icon: GitCompare, label: 'Dual-Provider Sweep' },
       { icon: Radar, label: 'Evidence Tiers' },

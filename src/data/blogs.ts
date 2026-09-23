@@ -93,7 +93,7 @@ const blogs: Blog[] = [
   {
     slug: 'poi-data-urban-navigation',
     title: 'You Cannot Navigate a City You Cannot Describe',
-    excerpt: 'POI data is the structured intelligence beneath every urban search, navigation decision and wayfinding system that actually works — the question now is no longer about relevance, but whether yours is good enough.',
+    excerpt: 'POI data is the structured intelligence beneath every urban search, navigation decision and wayfinding system that actually works  the question now is no longer about relevance, but whether yours is good enough.',
     category: 'Location Intelligence',
     date: '2026-05-29',
     readTime: '4 min read',
@@ -197,7 +197,7 @@ const blogs: Blog[] = [
   {
     slug: 'future-of-fiber-broadband-ai-era',
     title: 'Future of Fiber Broadband in the AI Era',
-    excerpt: 'As AI, 8K streaming, and IoT drive symmetrical bandwidth demand, FTTX is becoming the backbone of the intelligent digital economy — here is what is shaping its next phase.',
+    excerpt: 'As AI, 8K streaming, and IoT drive symmetrical bandwidth demand, FTTX is becoming the backbone of the intelligent digital economy  here is what is shaping its next phase.',
     category: 'Telecom',
     date: '2026-05-18',
     readTime: '5 min read',
