@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jsan-logo-2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/loading.css" />
     <script>
       // Discover the homepage hero before the React route has downloaded.
       if (location.pathname === '/') {
@@ -51,7 +52,22 @@
     <script src="https://cdn.gtranslate.net/widgets/latest/dwf.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="page-skeleton" role="status" aria-label="Loading page"><div aria-hidden="true">
+      <div class="skeleton-announcement"></div>
+      <div class="skeleton-nav"><b>JSAN</b><span class="skeleton-block"></span><span class="skeleton-block"></span></div>
+      <div class="skeleton-hero"><div class="skeleton-copy">
+        <div class="skeleton-block skeleton-eyebrow"></div>
+        <div class="skeleton-block skeleton-title"></div><div class="skeleton-block skeleton-title"></div><div class="skeleton-block skeleton-title skeleton-short"></div>
+        <div class="skeleton-description"><div class="skeleton-block"></div><div class="skeleton-block"></div><div class="skeleton-block skeleton-short"></div></div>
+        <div class="skeleton-actions"><div class="skeleton-block"></div><div class="skeleton-block"></div></div>
+      </div><div class="skeleton-block skeleton-visual"></div></div>
+      <div class="skeleton-band"><span class="skeleton-block"></span><span class="skeleton-block"></span><span class="skeleton-block"></span></div>
+    </div></div></div>
+    <!-- Without JavaScript the skeleton would shimmer forever, so hide it and say why. -->
+    <noscript>
+      <style>.page-skeleton { display: none; }</style>
+      Please enable JavaScript to view the JSAN website.
+    </noscript>
     <div class="gtranslate_wrapper"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -7,6 +7,7 @@ import Seo from './components/Seo'
 import ProtectLogos from './components/ProtectLogos'
 import BackToTop from './components/BackToTop'
 import ScrollReveal from './components/ScrollReveal'
+import PageSkeleton from './components/PageSkeleton'
 
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -70,14 +71,6 @@ const WorkDetail = lazy(() => import('./pages/work/WorkDetail'))
 const AdminApp = lazy(() => import('./pages/admin/AdminApp'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
-function PageFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-white">
-      <div className="h-10 w-10 rounded-full border-2 border-[#0050a9] border-t-transparent animate-spin" />
-    </div>
-  )
-}
-
 function App() {
   return (
     <Router>
@@ -91,7 +84,7 @@ function App() {
       <ScrollReveal />
 
       <div id="main-content">
-        <Suspense fallback={<PageFallback />}>
+        <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/" element={<Home />} />
 

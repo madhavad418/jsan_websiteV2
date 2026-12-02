@@ -1,0 +1,41 @@
+/* Shared by the pre-JavaScript shell, route fallback and native image placeholders. */
+.page-skeleton { min-height: 100vh; background: #f6f9fc; color: #0050a9; font-family: 'Open Sans', system-ui, sans-serif; }
+/* The first-paint shell shows at once; the route fallback waits, so a route chunk that
+   arrives in a few frames swaps in without the skeleton flashing over the real header. */
+.page-skeleton--route { animation: skeleton-appear 120ms ease-out 150ms both; }
+@keyframes skeleton-appear { from { opacity: 0; } to { opacity: 1; } }
+.page-skeleton * { box-sizing: border-box; }
+.skeleton-block, img[data-image-loading="true"] {
+  background-color: #e3ebf3;
+  background-image: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.58) 48%, transparent 66%);
+  background-size: 240% 100%;
+  animation: skeleton-shimmer 2.4s ease-in-out infinite;
+}
+.skeleton-block { border-radius: 6px; }
+.skeleton-announcement { height: 44px; background: #0050a9; }
+.skeleton-nav { height: 76px; padding: 0 6%; display: flex; align-items: center; gap: 36px; background: white; border-bottom: 1px solid #e3ebf3; }
+.skeleton-nav b { font-size: 30px; letter-spacing: -.06em; margin-right: auto; }
+.skeleton-nav .skeleton-block { width: 160px; height: 12px; }
+.skeleton-hero { min-height: min(700px, calc(100svh - 120px)); display: grid; grid-template-columns: 1.1fr 1fr; gap: 7%; align-items: center; padding: 72px 6%; max-width: 1600px; margin: auto; }
+.skeleton-copy { width: 100%; max-width: 620px; }
+.skeleton-eyebrow { width: 45%; height: 10px; margin-bottom: 32px; }
+.skeleton-title { height: clamp(28px, 3.5vw, 52px); margin-bottom: 16px; }
+.skeleton-short { width: 72%; }
+.skeleton-description { margin: 32px 0; }
+.skeleton-description .skeleton-block { height: 12px; margin-bottom: 12px; }
+.skeleton-actions { display: flex; gap: 16px; }
+.skeleton-actions .skeleton-block { height: 54px; width: 44%; border-radius: 999px; }
+.skeleton-visual { height: 390px; border-radius: 24px; background-color: #dce7f1; }
+.skeleton-band { padding: 38px 6%; display: flex; justify-content: space-around; gap: 24px; background: #edf3f8; }
+.skeleton-band .skeleton-block { width: 22%; height: 28px; }
+@keyframes skeleton-shimmer { from { background-position: 160% 0; } to { background-position: -80% 0; } }
+@media (max-width: 767px) {
+  .skeleton-nav .skeleton-block { width: 48px; }
+  .skeleton-nav .skeleton-block:last-child { display: none; }
+  .skeleton-hero { grid-template-columns: 1fr; padding: 48px 6%; gap: 36px; }
+  .skeleton-visual { height: 180px; border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block, img[data-image-loading="true"] { animation: none; background-image: none; }
+  .page-skeleton--route { animation: skeleton-appear 1ms linear 150ms both; }
+}

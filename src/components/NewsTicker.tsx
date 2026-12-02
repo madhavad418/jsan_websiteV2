@@ -1,124 +1,89 @@
-import { Linkedin, Newspaper } from 'lucide-react'
+import { Linkedin } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import type { LinkedInPost, NewsUpdate } from '../data/newsUpdates'
-import { fetchLinkedInPosts, fetchNewsUpdates } from '../lib/api'
+import type { LinkedInPost } from '../data/newsUpdates'
+import { fetchLinkedInPosts } from '../lib/api'
 import { fetchLinkedInPostsFromWidget } from '../lib/linkedinFeed'
-import { newsArticles } from '../data/news'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/company/jsan-consulting-group/posts/?feedView=all'
+const MAX_ITEMS = 6
 
-// Existing published announcements keep the ticker useful before the API is deployed.
-const bundledUpdates: NewsUpdate[] = newsArticles.map((article) => {
-  const date = new Date(article.date)
-  return {
-    title: article.title,
-    date: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`,
-    href: `/news/${article.slug}`,
-    published: true,
-  }
-})
-
-/** Turns "2026-06-12" or "January 12, 2026" into a short "Jun 12, 2026" label. */
-function shortDate(value: string) {
+/** "15 Sep", or "15 Sep 2025" once the year is no longer the current one. */
+function postDate(value: string) {
   const parsed = new Date(`${value}T00:00:00`)
   if (Number.isNaN(parsed.getTime())) return value
-  return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  const sameYear = parsed.getFullYear() === new Date().getFullYear()
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    ...(sameYear ? {} : { year: 'numeric' }),
+  })
 }
-
-/** LinkedIn posts are all from this month, so the year adds nothing. */
-function dayAndMonth(value: string) {
-  const parsed = new Date(`${value}T00:00:00`)
-  if (Number.isNaN(parsed.getTime())) return value
-  return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-}
-
-type Item = { title: string; date: string; href: string; external: boolean }
 
 /**
- * Header news ticker.
+ * Header news ticker: the JSAN LinkedIn company page, newest month first.
  *
- * It shows this month's LinkedIn company posts whenever api/linkedin.php has a source
- * configured (see public/api/config.sample.php). With no LinkedIn source, nothing posted
- * this month, or LinkedIn unreachable, it falls back to the announcements managed in
- * Admin > News updates, so the strip is never empty.
+ * It carries the headlines from the most recent month that has posts - not strictly the
+ * current calendar month, so a quiet few weeks does not empty the strip - and each one
+ * opens that post on LinkedIn. Posts come from api/linkedin.php, which reads the feed
+ * once every few hours and serves the same cached answer to everyone; only when that
+ * endpoint cannot be reached at all (a host with no PHP) does the browser read the feed
+ * itself. If no posts can be loaded, the strip offers the company page instead of filling
+ * itself with older site content.
  */
 export default function NewsTicker() {
-  const [updates, setUpdates] = useState<NewsUpdate[]>([])
   const [posts, setPosts] = useState<LinkedInPost[]>([])
 
   useEffect(() => {
     let active = true
     let pending = false
-    let receivedFeed = false
     const refresh = async () => {
       if (pending) return
       pending = true
-      /*
-       * Two ways in, because neither is guaranteed: api/linkedin.php if a LinkedIn source
-       * is configured on the server, otherwise the Elfsight feed the site already uses.
-       * Either failing must not stop the announcements loading.
-       */
-      const [served, widget, news] = await Promise.allSettled([
-        fetchLinkedInPosts(),
-        fetchLinkedInPostsFromWidget(),
-        fetchNewsUpdates(),
-      ])
-      if (active) {
-        const linkedIn =
-          served.status === 'fulfilled' && served.value.length
-            ? served
-            : widget
-        if (linkedIn.status === 'fulfilled') setPosts(linkedIn.value)
-        if (news.status === 'fulfilled') {
-          receivedFeed = true
-          setUpdates(news.value)
-        } else if (!receivedFeed) {
-          // A successful empty feed is authoritative: do not revive unpublished updates.
-          setUpdates(bundledUpdates)
+      try {
+        let loaded: LinkedInPost[]
+        try {
+          loaded = await fetchLinkedInPosts()
+        } catch {
+          // No PHP on this host: read the widget feed directly, cached per browser tab.
+          loaded = await fetchLinkedInPostsFromWidget()
         }
+        if (active) setPosts(loaded)
+      } catch {
+        // Leave whatever is already showing rather than clearing the strip.
+      } finally {
+        pending = false
       }
-      pending = false
     }
     void refresh()
-    const timer = window.setInterval(() => { if (!document.hidden) void refresh() }, 60000)
+    const timer = window.setInterval(() => { if (!document.hidden) void refresh() }, 15 * 60 * 1000)
     const onFocus = () => { void refresh() }
     window.addEventListener('focus', onFocus)
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', onFocus) }
   }, [])
 
-  const now = new Date()
-  const today = now.toISOString().slice(0, 10)
-  const thisMonth = today.slice(0, 7)
-
-  const linkedInItems: Item[] = posts
-    .filter((post) => post.date.slice(0, 7) === thisMonth && post.date <= today)
+  const today = new Date().toISOString().slice(0, 10)
+  const published = posts
+    .filter((post) => /^\d{4}-\d{2}-\d{2}$/.test(post.date) && post.date <= today)
     .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 6)
-    .map((post) => ({ title: post.title, date: post.date, href: post.href, external: true }))
 
-  const updateItems: Item[] = updates
-    .filter((item) => item.published && item.date <= today && /^\/(?![\/\\])/.test(item.href))
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.id ?? 0) - (a.id ?? 0))
-    .slice(0, 6)
-    .map((item) => ({ title: item.title, date: item.date, href: item.href, external: false }))
-
-  const showingLinkedIn = linkedInItems.length > 0
-  const highlights = showingLinkedIn ? linkedInItems : updateItems
+  // Everything from the newest month that actually has posts.
+  const latestMonth = published[0]?.date.slice(0, 7)
+  const highlights = published.filter((post) => post.date.slice(0, 7) === latestMonth).slice(0, MAX_ITEMS)
   const loop = [...highlights, ...highlights]
 
   return (
-    <div
-      className="news-ticker news-ticker--header"
-      role="region"
-      aria-label={showingLinkedIn ? 'Latest JSAN posts on LinkedIn' : 'Latest JSAN news and updates'}
-    >
+    <div className="news-ticker news-ticker--header" role="region" aria-label="Latest JSAN posts on LinkedIn">
       <div className="news-ticker__label">
-        {showingLinkedIn ? <Linkedin className="w-4 h-4" /> : <Newspaper className="w-4 h-4" />}
-        {showingLinkedIn ? 'LinkedIn' : 'News'}
+        <Linkedin className="w-4 h-4" />
+        LinkedIn
       </div>
       <div className="news-ticker__viewport">
         <div className="news-ticker__track" style={!highlights.length ? { animation: 'none' } : undefined}>
-          {!highlights.length && <a className="news-ticker__item" href="/insights">Explore JSAN news and insights</a>}
+          {!highlights.length && (
+            <a className="news-ticker__item" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              Follow JSAN on LinkedIn for the latest updates
+            </a>
+          )}
           {loop.map((item, index) => {
             const duplicate = index >= highlights.length
             return (
@@ -128,27 +93,20 @@ export default function NewsTicker() {
                 className="news-ticker__item"
                 aria-hidden={duplicate}
                 tabIndex={duplicate ? -1 : 0}
-                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={item.title}
               >
-                <time className="news-ticker__date" dateTime={item.date}>
-                  {item.external ? dayAndMonth(item.date) : shortDate(item.date)}
-                </time>
+                <time className="news-ticker__date" dateTime={item.date}>{postDate(item.date)}</time>
                 {item.title}
               </a>
             )
           })}
         </div>
       </div>
-      {showingLinkedIn && (
-        <a
-          className="news-ticker__all"
-          href={LINKEDIN_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          All posts
-        </a>
-      )}
+      <a className="news-ticker__all" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+        All posts
+      </a>
     </div>
   )
 }

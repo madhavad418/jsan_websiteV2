@@ -35,7 +35,7 @@ const officeRegions = [
     name: 'Europe',
     image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&h=500&fit=crop',
     offices: [
-      { city: 'London', country: 'UK', isHQ: true, address: 'Profile West, 950 Great West Road, Brentford, Middlesex, TW8 9ES, United Kingdom', email: 'info@jsanconsulting.com', phone: '+44 20 3865 0798' },
+      { city: 'London', country: 'UK', isHQ: true, address: 'Profile West, 950 Great West Road, Brentford, Middlesex, TW8 9ES, United Kingdom', email: 'info@jsanconsulting.com', phone: '+33 188615209' },
       { city: 'Berlin', country: 'Germany', address: 'Südwestkorso 14, 12161 Berlin, Germany', email: 'info@jsanconsulting.com' },
       { city: 'Linköping', country: 'Sweden', address: 'Smedjegatan, 582 38 Linköping, Sweden', email: 'info@jsanconsulting.com' },
       { city: 'Oslo', country: 'Norway', address: 'Innspurten 13A, 0663 Oslo, Norway', email: 'info@jsanconsulting.com' },
@@ -214,9 +214,9 @@ export default function Contact() {
                 <Mail className="h-5 w-5 text-[#0050a9]" />
                 <span>info@jsanconsulting.com</span>
               </a>
-              <a href="tel:+442038650798" className="group flex items-center gap-3 text-gray-700 transition-colors hover:text-[#0050a9]">
+              <a href="tel:+33188615209" className="group flex items-center gap-3 text-gray-700 transition-colors hover:text-[#0050a9]">
                 <Phone className="h-5 w-5 text-[#0050a9]" />
-                <span>+44 20 3865 0798</span>
+                <span>+33 188615209</span>
               </a>
             </div>
 
@@ -446,7 +446,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h4 className="font-bold text-gray-900 mb-1">Call Us</h4>
-                      <span className="text-[#0050a9] text-sm font-medium">+44 20 3865 0798</span>
+                      <span className="text-[#0050a9] text-sm font-medium">+33 188615209</span>
                       <p className="text-gray-500 text-xs mt-1">Mon-Fri, 9am-6pm GMT</p>
                     </div>
                   </div>

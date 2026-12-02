@@ -15,14 +15,21 @@
  *     'organization_id' => '12345678',   // digits from the company page admin URL
  *   ),
  *
- * With neither set this returns an empty list, and the ticker falls back to the
- * announcements managed in Admin > News updates. Results are cached for 30 minutes so a
- * slow or rate-limited LinkedIn never slows the site down; a stale cache is served if a
- * refresh fails.
+ * With neither set it falls back to the Elfsight LinkedIn Feed widget the site already
+ * subscribes to (C), which needs no configuration at all.
+ *
+ * Results are cached for six hours and served to every visitor from that cache, so the
+ * site costs a few Elfsight widget views a day however busy it is - reading the widget
+ * from the browser instead would spend one view per visitor and exhaust the plan. If a
+ * refresh fails for any reason, including the plan's view limit being reached, the last
+ * good posts keep being served rather than the feed emptying out.
  */
 require __DIR__ . '/_lib.php';
 
-define('LINKEDIN_CACHE_TTL', 1800);
+/** Six hours: LinkedIn posting is occasional, and each refresh costs one Elfsight view. */
+define('LINKEDIN_CACHE_TTL', 21600);
+/** The site's existing Elfsight LinkedIn Feed widget, used when nothing else is configured. */
+define('LINKEDIN_ELFSIGHT_WIDGET', '80727f8b-5c8c-4506-b8db-cf6011de8828');
 define('LINKEDIN_MAX_POSTS', 12);
 define('LINKEDIN_MAX_TITLE', 140);
 
@@ -192,6 +199,48 @@ function linkedin_from_api($token, $organization_id) {
     return $posts;
 }
 
+/**
+ * The Elfsight LinkedIn Feed widget the site already subscribes to.
+ *
+ * Fetched here rather than in the browser on purpose: an Elfsight plan is metered in
+ * widget views, and a header ticker on every page would spend one view per visitor.
+ * Reading it once per cache window and serving the result to everyone costs a few views
+ * a day no matter how busy the site is.
+ */
+function linkedin_from_elfsight($widget_id) {
+    $boot = linkedin_http_get('https://core.service.elfsight.com/p/boot/?w=' . rawurlencode($widget_id));
+    if ($boot === null) return null;
+    $data = json_decode($boot, true);
+    $widget = isset($data['data']['widgets'][$widget_id]) ? $data['data']['widgets'][$widget_id] : null;
+    if (!is_array($widget)) return null;
+    // status 0 carries a reason such as APP_VIEWS_LIMIT_REACHED: treat as a failure so the
+    // last good posts keep showing instead of the feed emptying out.
+    if (!isset($widget['status']) || intval($widget['status']) !== 1) return null;
+
+    $token = isset($widget['data']['public_widget_token']) ? $widget['data']['public_widget_token'] : '';
+    $pid = isset($widget['data']['settings']['sources'][0]['sourcePID'])
+        ? $widget['data']['settings']['sources'][0]['sourcePID'] : '';
+    if (!$token || !$pid) return null;
+
+    $sources = json_encode(array('pid' => $pid, 'filters' => array(array('type' => 'exclude', 'post_type' => 'repost'))));
+    $url = 'https://widget-data.service.elfsight.com/api/posts?sources[]=' . rawurlencode($sources) . '&limit=' . LINKEDIN_MAX_POSTS;
+    $body = linkedin_http_get($url, array('x-widget-token: ' . $token));
+    if ($body === null) return null;
+    $feed = json_decode($body, true);
+    if (!is_array($feed) || !isset($feed['payload']) || !is_array($feed['payload'])) return null;
+
+    $posts = array();
+    foreach ($feed['payload'] as $item) {
+        if (!is_array($item)) continue;
+        $caption = isset($item['caption']) ? $item['caption'] : '';
+        $when = isset($item['publishedAt']) ? strtotime($item['publishedAt']) : 0;
+        $link = isset($item['link']) ? $item['link'] : '';
+        $post = linkedin_post($caption, $when, $link);
+        if ($post) $posts[] = $post;
+    }
+    return $posts;
+}
+
 function linkedin_fetch() {
     $config = linkedin_config();
     if (!empty($config['feed_url'])) {
@@ -202,17 +251,12 @@ function linkedin_fetch() {
         $posts = linkedin_from_api($config['access_token'], $config['organization_id']);
         if ($posts !== null) return $posts;
     }
+    $widget = !empty($config['elfsight_widget_id']) ? $config['elfsight_widget_id'] : LINKEDIN_ELFSIGHT_WIDGET;
+    if ($widget) return linkedin_from_elfsight($widget);
     return null;
 }
 
 if (method() !== 'GET') send_json(array('error' => 'Method not allowed'), 405);
-
-$config = linkedin_config();
-if (empty($config['feed_url']) && empty($config['access_token'])) {
-    // Not configured: an empty list, not an error, so the ticker just uses its own updates.
-    header('Cache-Control: public, max-age=900');
-    send_json(array());
-}
 
 $fresh = isset($_GET['refresh']) && verify_token(bearer_token());
 $cached = $fresh ? null : linkedin_read_cache(LINKEDIN_CACHE_TTL);
