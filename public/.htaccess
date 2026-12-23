@@ -83,13 +83,13 @@ RedirectMatch 301 ^/feed/?$ /insights
 # Unknown ids in data-driven sections: real 404 (ErrorDocument serves the SPA).
 RewriteEngine On
 RewriteCond %{REQUEST_URI} ^/news/[^/]+/?$
-RewriteCond %{REQUEST_URI} !^/news/(jsan-atlas-ops)/?$
+RewriteCond %{REQUEST_URI} !^/news/(jsan-atlas-ops|jsan-launches-modern-vehicle-tracking-platform)/?$
 RewriteRule ^ - [R=404,L]
 RewriteCond %{REQUEST_URI} ^/work/[^/]+/?$
 RewriteCond %{REQUEST_URI} !^/work/(multi-country-mapping|lidar-infrastructure-intelligence|telecom-network-engineering)/?$
 RewriteRule ^ - [R=404,L]
 RewriteCond %{REQUEST_URI} ^/technologies/[^/]+/?$
-RewriteCond %{REQUEST_URI} !^/technologies/(gis|api-integration|analytics|cloud|cyber-security|data-warehouse|devops|automation|it-infrastructure|web)/?$
+RewriteCond %{REQUEST_URI} !^/technologies/(gis|api-integration|analytics|cloud|cyber-security|data-warehouse|devops|automation|it-infrastructure|web|API-Integration\.html|Analytics-Information-Management\.html|Cloud-Technologies\.html|Cyber-Security\.html|Data-warehouse\.html|DevOps\.html|ERP-SAP-P_Soft-Oracle_Siebel-Ariba\.html|GIS-Technologies\.html|IT-Infrastructure-and-Managed-Services\.html|Intelligent-automation-and-robotics\.html|Web-Technologies\.html)/?$
 RewriteRule ^ - [R=404,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule \.html$ - [R=404,L]

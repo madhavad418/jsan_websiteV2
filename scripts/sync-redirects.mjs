@@ -87,7 +87,12 @@ function apacheRules(sections) {
   lines.push('', '# Unknown ids in data-driven sections: real 404 (ErrorDocument serves the SPA).')
   lines.push('RewriteEngine On')
   for (const section of STATIC_SECTIONS) {
-    const ids = sections[section] ?? []
+    // mod_rewrite runs before mod_alias, so a RedirectMatch for /<section>/<slug> above
+    // would never fire if this rule 404'd the slug first: treat redirected slugs as known.
+    const redirectedIds = redirects
+      .map((r) => r.from.match(new RegExp(`^/${section}/([^/*]+)$`))?.[1])
+      .filter(Boolean)
+    const ids = [...(sections[section] ?? []), ...redirectedIds]
     if (!ids.length) continue
     lines.push(`RewriteCond %{REQUEST_URI} ^/${section}/[^/]+/?$`)
     lines.push(`RewriteCond %{REQUEST_URI} !^/${section}/(${ids.map((id) => escape(id)).join('|')})/?$`)
