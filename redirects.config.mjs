@@ -22,6 +22,12 @@
 
 /** Live 301s. Every one of these is a page that actually moved in the 2026 rebuild. */
 export const redirects = [
+  // Hidden while SHOW_VTS is false (src/config/features.ts). The VTS page and article are
+  // still in the code; 302 says "temporarily elsewhere" so search engines keep the URLs.
+  // Delete these two lines when VTS is shown again.
+  { from: '/products/jsan-vts', to: '/products', status: 302 },
+  { from: '/news/jsan-launches-modern-vehicle-tracking-platform', to: '/insights', status: 302 },
+
   // Consolidated Spatial Applications & Engineering capabilities.
   { from: '/capabilities/application-support', to: '/capabilities/esri-gis-application-development', status: 301 },
   { from: '/capabilities/esri-platform-support', to: '/capabilities/esri-gis-application-development', status: 301 },

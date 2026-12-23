@@ -1,6 +1,9 @@
+import { SHOW_VTS } from '../config/features'
 // Canonical JSAN news content. The /news page, the homepage insights strip and
 // the header ticker all read from this single source.
 export type NewsArticle = {
+  /** Hidden while SHOW_VTS is false. */
+  vts?: boolean
   slug: string
   title: string
   date: string
@@ -13,7 +16,7 @@ export type NewsArticle = {
 
 // Canonical JSAN news content. The homepage News section, the header ticker
 // and this page all reference the same article(s).
-export const newsArticles: NewsArticle[] = [
+const allNewsArticles: NewsArticle[] = [
   {
     slug: 'jsan-atlas-ops',
     title: 'JSAN ATLAS Ops: coverage reporting for field delivery programmes',
@@ -31,6 +34,7 @@ export const newsArticles: NewsArticle[] = [
   },
   {
     slug: 'jsan-launches-modern-vehicle-tracking-platform',
+    vts: true,
     title: 'JSAN Launches Modern Vehicle Tracking Platform',
     date: 'January 12, 2026',
     category: 'Product Update',
@@ -47,3 +51,4 @@ export const newsArticles: NewsArticle[] = [
   },
 ]
 
+export const newsArticles: NewsArticle[] = allNewsArticles.filter((a) => SHOW_VTS || !a.vts)

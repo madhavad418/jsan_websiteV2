@@ -19,6 +19,8 @@ DirectorySlash Off
 # ----------------------------------------------------------------------
 # ===== GENERATED REDIRECTS (scripts/sync-redirects.mjs) - do not edit by hand =====
 
+RedirectMatch 302 ^/products/jsan-vts/?$ /products
+RedirectMatch 302 ^/news/jsan-launches-modern-vehicle-tracking-platform/?$ /insights
 RedirectMatch 301 ^/capabilities/application-support/?$ /capabilities/esri-gis-application-development
 RedirectMatch 301 ^/capabilities/esri-platform-support/?$ /capabilities/esri-gis-application-development
 RedirectMatch 301 ^/capabilities/arcgis-solution-development/?$ /capabilities/esri-gis-application-development
@@ -81,7 +83,7 @@ RedirectMatch 301 ^/feed/?$ /insights
 # Unknown ids in data-driven sections: real 404 (ErrorDocument serves the SPA).
 RewriteEngine On
 RewriteCond %{REQUEST_URI} ^/news/[^/]+/?$
-RewriteCond %{REQUEST_URI} !^/news/(jsan-atlas-ops|jsan-launches-modern-vehicle-tracking-platform)/?$
+RewriteCond %{REQUEST_URI} !^/news/(jsan-atlas-ops)/?$
 RewriteRule ^ - [R=404,L]
 RewriteCond %{REQUEST_URI} ^/work/[^/]+/?$
 RewriteCond %{REQUEST_URI} !^/work/(multi-country-mapping|lidar-infrastructure-intelligence|telecom-network-engineering)/?$

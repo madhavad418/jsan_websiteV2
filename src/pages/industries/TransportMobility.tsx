@@ -19,6 +19,7 @@ import HeroBackdrop from '../../components/HeroBackdrop'
 import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import MobileNav from '../../components/MobileNav'
+import { SHOW_VTS } from '../../config/features'
 
 const challenges = [
   {
@@ -43,7 +44,7 @@ const challenges = [
   }
 ]
 
-const solutions = [
+const allSolutions = [
   {
     title: 'JSAN Vehicle Tracking System',
     description: 'Real-time GPS tracking with advanced analytics for fleet optimization, driver behavior monitoring, and predictive maintenance.',
@@ -60,6 +61,8 @@ const solutions = [
     features: ['Performance Dashboards', 'Cost Analysis', 'Trend Reporting', 'Custom KPIs']
   }
 ]
+
+const solutions = allSolutions.filter((s) => SHOW_VTS || s.title !== 'JSAN Vehicle Tracking System')
 
 const caseStudy = {
   title: 'National Logistics Provider',

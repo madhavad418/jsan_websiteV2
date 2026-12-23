@@ -30,6 +30,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import MobileNav from '../../components/MobileNav'
 import SectionLabel from '../../components/SectionLabel'
+import { SHOW_VTS } from '../../config/features'
 
 /**
  * /products/fleet-intelligence  JSAN Fleet Intelligence.
@@ -859,7 +860,7 @@ export default function JsanFleetIntelligence() {
                   { name: 'JSAN VTS', label: 'Vehicle Tracking System', href: '/products/jsan-vts' },
                   { name: 'JSAN POI Express', label: 'GIS Data Collection Platform', href: '/products/poi-express' },
                   { name: 'JSAN GeoDiscover', label: 'Cross-Provider POI Discovery', href: '/products/geodiscover' },
-                ].map((product) => (
+                ].filter((product) => SHOW_VTS || product.href !== '/products/jsan-vts').map((product) => (
                   <Link
                     key={product.href}
                     to={product.href}

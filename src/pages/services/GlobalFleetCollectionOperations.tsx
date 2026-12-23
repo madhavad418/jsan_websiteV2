@@ -10,6 +10,7 @@ import ProcessFlow from '../../components/ProcessFlow'
 import CapabilityShowcase from '../../components/CapabilityShowcase'
 import { specialistStat, serviceSplit } from '../../config/countAllocations'
 import ServiceHero from '../../components/ServiceHero'
+import { SHOW_VTS } from '../../config/features'
 
 /* What the operation covers */
 const capabilities = [
@@ -48,11 +49,11 @@ const capabilities = [
     cardTitle: 'Live Tracking & Fleet Telematics',
     title: 'Every vehicle visible, every run accounted for',
     description:
-      'Real-time vehicle tracking, route adherence, speed and idle monitoring, session playback and productivity reporting, run on JSAN VTS, our own vehicle tracking and driver management platform.',
+      'Real-time vehicle tracking, route adherence, speed and idle monitoring, session playback and productivity reporting, run on ' + (SHOW_VTS ? 'JSAN VTS, our own vehicle tracking and driver management platform.' : 'our own in-house tracking and driver management platforms.'),
     icon: Navigation,
     bgImage: '/services/fleet/live_tracking.webp',
     highlights: ['Live Vehicle Map', 'Route Adherence', 'Session Playback', 'Productivity Reporting'],
-    customHref: '/products/jsan-vts',
+    ...(SHOW_VTS ? { customHref: '/products/jsan-vts' } : {}),
   },
   {
     category: 'MAINTENANCE',
@@ -115,7 +116,7 @@ const applications = [
   'Recurring refresh campaigns across multiple countries',
 ]
 
-const opsStack = ['JSAN VTS', 'GPS Telematics', 'Mobile Capture Apps', 'Shift & Roster Planning', 'Maintenance Tracking', 'Incident Reporting', 'Cost per Km Analytics', 'Depot & Spares Management']
+const opsStack = [...(SHOW_VTS ? ['JSAN VTS'] : []), 'GPS Telematics', 'Mobile Capture Apps', 'Shift & Roster Planning', 'Maintenance Tracking', 'Incident Reporting', 'Cost per Km Analytics', 'Depot & Spares Management']
 
 const stats = [
   ...specialistStat(serviceSplit, 'global-fleet-collection-operations'),

@@ -7,6 +7,7 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import MobileNav from '../../components/MobileNav'
 import HeroStat from '../../components/HeroStat'
+import { SHOW_VTS } from '../../config/features'
 
 interface TechData {
   slug: string
@@ -57,7 +58,7 @@ const techData: TechData[] = [
     whyDescription: 'Over 80% of enterprise data has a spatial component. Our GIS expertise transforms raw geographic data into strategic intelligence, powering smarter decisions across urban planning, logistics, utilities, real estate, and environmental management. We also build and operate our own GIS products, proving our capabilities through real-world application.',
     benefits: [
       'Enterprise spatial data management and visualization',
-      'In-house GIS products: JSAN VTS, POI Express, Travel Desk',
+      SHOW_VTS ? 'In-house GIS products: JSAN VTS, POI Express, Travel Desk' : 'In-house GIS products: POI Express, Travel Desk',
       'Custom web and mobile GIS application development',
       'Spatial analytics and predictive location modelling',
       'Direct integration with ERP, CRM, and IoT platforms',

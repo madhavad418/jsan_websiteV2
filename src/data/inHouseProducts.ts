@@ -1,3 +1,4 @@
+import { SHOW_VTS } from '../config/features'
 /**
  * The systems JSAN built and runs itself, shown on /products.
  *
@@ -13,6 +14,8 @@
  */
 
 export type InHouseProduct = {
+  /** Hidden while SHOW_VTS is false. */
+  vts?: boolean
   /** Display name. */
   name: string
   /** What kind of system it is, shown above the name. */
@@ -25,7 +28,7 @@ export type InHouseProduct = {
   imageAlt: string
 }
 
-export const inHouseProducts: InHouseProduct[] = [
+const allInHouseProducts: InHouseProduct[] = [
   {
     name: 'JSAN ATLAS Ops',
     category: 'Autonomous Tracking & Coverage Intelligence',
@@ -37,6 +40,7 @@ export const inHouseProducts: InHouseProduct[] = [
   },
   {
     name: 'JSAN VTS',
+    vts: true,
     category: 'Vehicle Tracking System',
     brief:
       'The fleet management system JSAN runs its own vehicles on. Real-time GPS tracking, driver assignment and records, route planning and operational oversight, across a web console for the operations desk and a mobile app for the crew. It is built around the way collection fleets actually work  shift handovers, multi-day deployments, vehicles moving between depots and countries  so what a programme manager gets is an operational picture rather than a raw position feed.',
@@ -72,3 +76,5 @@ export const inHouseProducts: InHouseProduct[] = [
     imageAlt: 'JSAN GeoDiscover cross-provider POI comparison',
   },
 ]
+
+export const inHouseProducts: InHouseProduct[] = allInHouseProducts.filter((p) => SHOW_VTS || !p.vts)

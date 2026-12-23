@@ -2,6 +2,7 @@ import OptimizedImage from './OptimizedImage'
 import { useState } from 'react'
 import SectionLabel from './SectionLabel'
 import { ChevronRight } from 'lucide-react'
+import { SHOW_VTS } from '../config/features'
 
 /**
  * SECTION 04  HOW JSAN DELIVERS  the signature operational lifecycle
@@ -34,7 +35,7 @@ const stages = [
     name: 'Operate',
     items: ['Dispatch', 'Tracking', 'Safety', 'Maintenance'],
     image: '/pillars/operate.webp',
-    caption: 'Live dispatch and fleet tracking in JSAN VTS',
+    caption: SHOW_VTS ? 'Live dispatch and fleet tracking in JSAN VTS' : 'Live dispatch and fleet tracking',
   },
   {
     id: 'process',

@@ -18,6 +18,16 @@
   ],
   "redirects": [
     {
+      "source": "/products/jsan-vts",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/news/jsan-launches-modern-vehicle-tracking-platform",
+      "destination": "/insights",
+      "permanent": false
+    },
+    {
       "source": "/capabilities/application-support",
       "destination": "/capabilities/esri-gis-application-development",
       "permanent": true

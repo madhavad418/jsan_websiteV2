@@ -1,6 +1,7 @@
 import { spatialApplicationPages } from './capabilityDeepDives'
 import type { LucideIcon } from 'lucide-react'
 import { Map, Truck, Brain, Scan, Code, ClipboardList } from 'lucide-react'
+import { SHOW_VTS } from '../config/features'
 
 /**
  * The six capability pillars, each a real page at /capabilities/<slug>.
@@ -155,7 +156,7 @@ export const capabilityPillars: CapabilityPillar[] = [
       {
         name: 'Tracking & Telematics',
         href: '/products',
-        description: 'Live vehicle tracking and in-run checks through JSAN VTS.',
+        description: SHOW_VTS ? 'Live vehicle tracking and in-run checks through JSAN VTS.' : 'Live vehicle tracking and in-run checks on our own platforms.',
       },
       {
         name: 'Safety & Compliance',

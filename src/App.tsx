@@ -16,6 +16,7 @@ const Industries = lazy(() => import('./pages/Industries'))
 const NewsDetail = lazy(() => import('./pages/News').then((m) => ({ default: m.NewsDetail })))
 const Careers = lazy(() => import('./pages/Careers'))
 const CareerDetail = lazy(() => import('./pages/CareerDetail'))
+import { SHOW_VTS } from './config/features'
 const JsanVTS = lazy(() => import('./pages/products/JsanVTS'))
 const JsanPOIExpress = lazy(() => import('./pages/products/JsanPOIExpress'))
 const JsanTravelDesk = lazy(() => import('./pages/products/JsanTravelDesk'))
@@ -122,7 +123,7 @@ function App() {
           <Route path="/technologies" element={<Technologies />} />
           <Route path="/technologies/:slug" element={<TechnologyDetail />} />
           <Route path="/products" element={<InHouseProducts />} />
-          <Route path="/products/jsan-vts" element={<JsanVTS />} />
+          <Route path="/products/jsan-vts" element={SHOW_VTS ? <JsanVTS /> : <Navigate to="/products" replace />} />
           <Route path="/products/poi-express" element={<JsanPOIExpress />} />
           <Route path="/products/travel-desk" element={<JsanTravelDesk />} />
           <Route path="/products/geodiscover" element={<JsanGeoDiscover />} />

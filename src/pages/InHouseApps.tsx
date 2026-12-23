@@ -4,8 +4,9 @@ import { ArrowRight, Play } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import MobileNav from '../components/MobileNav'
+import { SHOW_VTS } from '../config/features'
 
-const products = [
+const allProducts = [
   {
     name: 'JSAN ATLAS Ops',
     label: 'Autonomous Tracking & Coverage Intelligence',
@@ -54,6 +55,8 @@ const products = [
     learnMoreUrl: '/products/geodiscover',
   },
 ]
+
+const products = allProducts.filter((p) => SHOW_VTS || p.name !== 'JSAN VTS')
 
 export default function InHouseApps() {
   return (
