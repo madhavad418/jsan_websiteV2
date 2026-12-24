@@ -592,7 +592,7 @@ export default function FleetPreviewModal() {
               <Link
                 to="/products"
                 onClick={close}
-                className="group inline-flex min-h-[44px] flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-[#0a63c9] px-4 text-[13.5px] font-semibold text-white transition-colors duration-300 hover:bg-[#0050a9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cb3ff]"
+                className="btn btn-primary btn-sm group flex-1 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cb3ff]"
               >
                 Explore product
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -601,7 +601,7 @@ export default function FleetPreviewModal() {
               <Link
                 to="/contact"
                 onClick={close}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border border-white/25 px-4 text-[13.5px] font-semibold text-white transition-colors duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cb3ff]"
+                className="btn btn-outline-white btn-sm flex-1 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5cb3ff]"
               >
                 Talk to our team
               </Link>

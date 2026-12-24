@@ -124,11 +124,11 @@ export default function Consulting() {
               Partnership solutions for consulting firms including resource augmentation, specialized expertise, delivery partnership, and knowledge transfer.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-white text-[#0050a9] px-6 py-3 rounded font-semibold hover:bg-gray-100 transition-colors">
+              <Link to="/contact" className="btn btn-white">
                 Partner With Us
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <Link to="/services" className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3 rounded font-semibold hover:bg-white/10 transition-colors">
+              <Link to="/services" className="btn btn-outline-white">
                 Our Services
                 <Play className="w-4 h-4" />
               </Link>
@@ -238,11 +238,11 @@ export default function Consulting() {
             Let's discuss how JSAN can support your consulting practice with specialized resources and expertise.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-white text-[#0050a9] px-8 py-4 rounded font-semibold hover:bg-gray-100 transition-colors">
+            <Link to="/contact" className="btn btn-white">
               Start Partnership Discussion
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link to="/industries" className="inline-flex items-center gap-2 border border-white/30 text-white px-8 py-4 rounded font-semibold hover:bg-white/10 transition-colors">
+            <Link to="/industries" className="btn btn-outline-white">
               View All Industries
               <Play className="w-5 h-5" />
             </Link>

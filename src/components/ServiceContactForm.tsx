@@ -178,11 +178,7 @@ export default function ServiceContactForm({ serviceName, subServices }: Service
                   <button
                     type="submit"
                     disabled={!isValid()}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                      isValid()
-                        ? 'bg-white text-[#0050a9] hover:bg-white/90'
-                        : 'bg-white/30 text-white/50 cursor-not-allowed'
-                    }`}
+                    className={`btn btn-white ${isValid() ? '' : 'opacity-50 cursor-not-allowed hover:translate-y-0'}`}
                   >
                     Submit Enquiry
                     <ChevronRight className="w-[18px] h-[18px]" />
@@ -222,7 +218,7 @@ export default function ServiceContactForm({ serviceName, subServices }: Service
                     </div>
                     <button
                       onClick={handleCopyEmail}
-                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
                       title="Copy email"
                     >
                       {copied ? <Check className="w-5 h-5 text-white" /> : <Clipboard className="w-5 h-5 text-white" />}
@@ -242,7 +238,7 @@ export default function ServiceContactForm({ serviceName, subServices }: Service
                     </div>
                     <button
                       onClick={handleCopyHrEmail}
-                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
                       title="Copy email"
                     >
                       {copiedHr ? <Check className="w-5 h-5 text-white" /> : <Clipboard className="w-5 h-5 text-white" />}

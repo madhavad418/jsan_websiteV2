@@ -8,6 +8,8 @@ import ProtectLogos from './components/ProtectLogos'
 import BackToTop from './components/BackToTop'
 import ScrollReveal from './components/ScrollReveal'
 import PageSkeleton from './components/PageSkeleton'
+import SmoothScroll from './components/SmoothScroll'
+import PageTransition from './components/PageTransition'
 
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -83,8 +85,10 @@ function App() {
       <ProtectLogos />
       <BackToTop />
       <ScrollReveal />
+      <SmoothScroll />
 
       <div id="main-content">
+        <PageTransition>
         <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -221,6 +225,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </PageTransition>
       </div>
     </Router>
   )

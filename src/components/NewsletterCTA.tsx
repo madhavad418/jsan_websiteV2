@@ -106,7 +106,7 @@ export default function NewsletterCTA() {
                 <button
                   type="submit"
                   disabled={!isValid || status === 'sending'}
-                  className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-white px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(0,212,255,0.9)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+                  className="btn btn-white group whitespace-nowrap"
                 >
                   {status === 'sending' ? (
                     <>
@@ -156,7 +156,7 @@ export default function NewsletterCTA() {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#0050a9] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-10px_rgba(0,212,255,0.9)]"
+                className="btn btn-white btn-sm"
               >
                 Contact Media Relations
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

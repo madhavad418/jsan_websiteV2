@@ -37,6 +37,14 @@ export default function OptimizedImage({ src, srcSet, sizes, loading = 'lazy', d
   // Images the reader is about to reach get the placeholder; ones far below do not.
   const [inRange, setInRange] = useState(loading === 'eager' || !nearViewport)
   const sourceKey = `${src ?? ''}|${srcSet ?? ''}`
+  // Lazy images that finish while the reader is near them fade in rather than pop.
+  // Eager (hero) images paint straight away so the first screen is never held back.
+  const [fadeIn, setFadeIn] = useState(false)
+  const isLoading = inRange && settledSource !== sourceKey
+  const settle = () => {
+    if (isLoading && loading !== 'eager') setFadeIn(true)
+    setSettledSource(sourceKey)
+  }
   useEffect(() => {
     // Cached images may finish before React attaches their load handler.
     if (imageRef.current?.complete) setSettledSource(sourceKey)
@@ -54,8 +62,9 @@ export default function OptimizedImage({ src, srcSet, sizes, loading = 'lazy', d
   if (active && !hasBeenActive) setHasBeenActive(true)
   const entry = src ? images[src] : undefined
   if (!active && !hasBeenActive) return null
-  return <img {...props} ref={imageRef} data-image-loading={inRange && settledSource !== sourceKey ? 'true' : undefined}
-    onLoad={(event) => { setSettledSource(sourceKey); onLoad?.(event) }}
+  return <img {...props} ref={imageRef} data-image-loading={isLoading ? 'true' : undefined}
+    data-image-fade={fadeIn ? 'true' : undefined}
+    onLoad={(event) => { settle(); onLoad?.(event) }}
     onError={(event) => { setSettledSource(sourceKey); onError?.(event) }}
     {...(fetchPriority ? { fetchpriority: fetchPriority } : {})} src={entry?.src ?? src} srcSet={srcSet ?? entry?.srcSet}
     sizes={sizes ?? (loading === 'eager' ? '100vw' : '(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw')}

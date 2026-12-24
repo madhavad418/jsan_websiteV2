@@ -175,7 +175,7 @@ export default function JsanVTS() {
                   </a>
                   <a
                     href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-lg border-2 border-[#0050a9]/20 px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:border-[#0050a9] hover:bg-[#0050a9] hover:text-white"
+                    className="btn btn-secondary group"
                   >
                     Request Demo
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -521,7 +521,7 @@ export default function JsanVTS() {
                   <p className="text-white font-mono">Admin123</p>
                 </div>
               </div>
-              <a href="https://jsan-vts.vercel.app" target="_blank" rel="noopener noreferrer" className="group/btn inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 bg-gradient-to-r from-[#1b497b] to-[#2a5a8f] text-white font-semibold hover:shadow-lg hover:shadow-[#1b497b]/30 transition-all rounded-xl">
+              <a href="https://jsan-vts.vercel.app" target="_blank" rel="noopener noreferrer" className="btn btn-primary group/btn w-full">
                 Open Admin Panel
                 <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
               </a>
@@ -549,7 +549,7 @@ export default function JsanVTS() {
                   <p className="text-white font-mono">agent999</p>
                 </div>
               </div>
-              <a href="/contact" className="group/btn inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 bg-gradient-to-r from-[#1b497b] to-[#2a5a8f] text-white font-semibold hover:shadow-lg hover:shadow-[#1b497b]/30 transition-all rounded-xl">
+              <a href="/contact" className="btn btn-primary group/btn w-full">
                 Request Access
                 <Download className="w-4 h-4 group-hover/btn:translate-y-0.5 transition-transform" />
               </a>
@@ -574,11 +574,11 @@ export default function JsanVTS() {
                 Schedule a consultation to see how JSAN VTS can transform your fleet management operations with custom pricing tailored to your needs.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="/contact" className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#1b497b] to-[#2a5a8f] text-white font-semibold rounded-xl hover:shadow-xl hover:shadow-[#1b497b]/30 transition-all duration-300 hover:-translate-y-1">
+                <a href="/contact" className="btn btn-primary group">
                   Schedule a Consultation
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
-                <a href="/products" className="group inline-flex items-center gap-2 px-8 py-4 border-2 border-[#1b497b] text-[#1b497b] font-semibold rounded-xl hover:bg-[#1b497b] hover:text-white transition-all duration-300">
+                <a href="/products" className="btn btn-secondary group">
                   View All Products
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>

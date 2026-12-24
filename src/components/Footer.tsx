@@ -131,7 +131,7 @@ export default function Footer() {
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/[0.07] text-white/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/15 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] text-white/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/15 hover:text-white"
                 >
                   <social.icon className="h-[18px] w-[18px]" />
                 </a>

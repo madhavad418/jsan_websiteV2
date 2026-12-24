@@ -78,7 +78,7 @@ export default function LinkedInFeed() {
           href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group hidden items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/50 hover:bg-white/20 sm:inline-flex"
+          className="btn btn-outline-white btn-sm group hidden sm:inline-flex"
         >
           View all posts
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -119,7 +119,7 @@ export default function LinkedInFeed() {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#0077b5] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              className="btn btn-white btn-sm group"
             >
               Open LinkedIn
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

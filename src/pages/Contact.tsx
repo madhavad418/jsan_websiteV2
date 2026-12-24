@@ -393,7 +393,7 @@ export default function Contact() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full md:w-auto inline-flex items-center justify-center gap-3 bg-[#0050a9] hover:bg-[#003d82] text-white px-10 py-4 font-semibold text-lg rounded-xl transition-all hover:shadow-lg hover:shadow-[#0050a9]/25"
+                      className="btn btn-primary btn-lg w-full md:w-auto"
                     >
                       Send Message
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -426,7 +426,7 @@ export default function Contact() {
                     </div>
                   </div>
                 </a>
-
+              
                 <a href="mailto:info@jsanconsulting.com" className="group block bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 shadow-sm hover:shadow-lg hover:border-[#0050a9]/20 transition-all">
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-[#0050a9]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#0050a9] transition-colors">
@@ -480,7 +480,7 @@ export default function Contact() {
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/25 flex items-center justify-center transition-colors"
+                          className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center transition-colors"
                           aria-label={social.label}
                         >
                           <social.icon className="w-4 h-4" />
@@ -810,14 +810,14 @@ export default function Contact() {
             <a
               href="#"
               onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 600, behavior: 'smooth' }); }}
-              className="inline-flex items-center gap-3 bg-[#0050a9] hover:bg-[#03013d] text-white px-8 py-4 font-semibold rounded-lg transition-colors"
+              className="btn btn-primary"
             >
               Contact Us Now
               <Play className="w-5 h-5" />
             </a>
             <Link
               to="/company"
-              className="inline-flex items-center gap-3 bg-transparent border-2 border-[#0050a9] text-[#0050a9] hover:bg-[#0050a9] hover:text-white px-8 py-4 font-semibold rounded-lg transition-colors"
+              className="btn btn-secondary"
             >
               Learn About Us
               <Play className="w-5 h-5" />

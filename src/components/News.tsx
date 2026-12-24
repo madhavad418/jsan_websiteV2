@@ -85,7 +85,7 @@ export default function News() {
         <div className="mt-10">
           <Link
             to="/news"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-[#0050a9] font-semibold hover:border-[#0050a9] transition-colors"
+            className="btn btn-secondary"
           >
             See all JSAN news
           </Link>

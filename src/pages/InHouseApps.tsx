@@ -161,7 +161,7 @@ export default function InHouseApps() {
                         href={product.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 border-2 border-[#0050a9] text-[#0050a9] font-semibold text-sm rounded-lg hover:bg-[#0050a9] hover:text-white transition-colors"
+                        className="btn btn-secondary btn-sm"
                       >
                         View Demo <Play className="w-4 h-4 fill-current" />
                       </a>
@@ -183,7 +183,7 @@ export default function InHouseApps() {
           <p className="text-white/70 text-lg mb-10">
             Our product engineering team can build bespoke applications tailored to your business needs.
           </p>
-          <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+          <Link to="/contact" className="btn btn-primary">
             Let's Talk <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>

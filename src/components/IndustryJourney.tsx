@@ -143,14 +143,14 @@ export default function IndustryJourney({
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+                className="btn btn-white group"
               >
                 Talk to JSAN
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/industries"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-white/40 px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="btn btn-outline-white group"
               >
                 All Industries
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -387,7 +387,7 @@ export default function IndustryJourney({
           </p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-8 py-4 font-semibold text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+            className="btn btn-white group"
           >
             Talk to JSAN
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

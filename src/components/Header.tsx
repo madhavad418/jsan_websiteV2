@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import LanguageSwitcher from './LanguageSwitcher'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import NewsTicker from './NewsTicker'
 import { spatialApplicationPages } from '../data/capabilityDeepDives'
@@ -463,6 +464,8 @@ export default function Header() {
                 )
               })}
 
+              <LanguageSwitcher light={showLight} />
+
               {/* The only prominent CTA in the header. On the transparent bar it
                   inverts to white so it stays the brightest thing on the row. */}
               <Link
@@ -478,7 +481,9 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile: language + menu */}
+            <div className="flex items-center gap-1 lg:hidden">
+            <LanguageSwitcher light={showLight} compact />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden relative w-11 h-11 flex items-center justify-center"
@@ -495,6 +500,7 @@ export default function Header() {
                   } ${isMobileMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[5px]'}`}
               />
             </button>
+            </div>
           </nav>
         </div>
 

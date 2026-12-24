@@ -112,11 +112,11 @@ export default function StaffingSolutions() {
                 Access top-tier talent when you need it. Our staffing solutions connect you with skilled professionals who drive results, whether for short-term projects or long-term growth.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href="/contact" className="btn-primary bg-[#1b497b] hover:bg-[#153a62]">
+                <a href="/contact" className="btn btn-primary">
                   Find Talent
                   <Play className="w-4 h-4" />
                 </a>
-                <a href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
+                <a href="/services" className="btn btn-outline-white">
                   All Services
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -264,11 +264,11 @@ export default function StaffingSolutions() {
             Let's discuss your staffing needs and find the perfect talent to drive your business forward.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="/contact" className="btn-primary bg-[#1b497b] hover:bg-[#153a62]">
+            <a href="/contact" className="btn btn-primary">
               Discuss Your Resourcing Needs
               <Play className="w-4 h-4" />
             </a>
-            <a href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-[#1b497b] text-[#1b497b] font-semibold hover:bg-[#1b497b] hover:text-white transition-colors">
+            <a href="/services" className="btn btn-secondary">
               View All Services
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>

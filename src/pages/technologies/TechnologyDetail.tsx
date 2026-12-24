@@ -404,14 +404,14 @@ export default function TechnologyDetail() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+                className="btn btn-white group"
               >
                 Schedule a Consultation
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/technologies"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-white/40 px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="btn btn-outline-white group"
               >
                 All Technologies
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -536,11 +536,11 @@ export default function TechnologyDetail() {
             Partner with JSAN Consulting to leverage {tech.title.toLowerCase()} for your organization's growth and efficiency.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/contact" className="btn-primary inline-flex items-center gap-2">
+            <Link to="/contact" className="btn btn-primary">
               Schedule a Consultation
               <Play className="w-4 h-4 fill-current" />
             </Link>
-            <Link to="/technologies" className="inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0050a9] text-[#0050a9] font-semibold rounded-full hover:bg-[#0050a9] hover:text-white transition-colors">
+            <Link to="/technologies" className="btn btn-secondary">
               ← All Technologies
             </Link>
           </div>

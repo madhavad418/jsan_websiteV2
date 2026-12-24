@@ -61,14 +61,14 @@ export default function CapabilityPillar() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+                className="btn btn-white group"
               >
                 Discuss a Program
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/work"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-white/40 px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="btn btn-outline-white group"
               >
                 See Our Work
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -184,7 +184,7 @@ export default function CapabilityPillar() {
                   <Link
                     key={p.slug}
                     to={`/capabilities/${p.slug}`}
-                    className="rounded-lg border border-gray-200 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-[#0050a9]/40 hover:text-[#0050a9]"
+                    className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm text-gray-700 transition-colors hover:border-[#0050a9]/40 hover:text-[#0050a9]"
                   >
                     {p.name}
                   </Link>
@@ -207,7 +207,7 @@ export default function CapabilityPillar() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-8 py-4 font-semibold text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+            className="btn btn-white group"
           >
             Discuss a Program
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

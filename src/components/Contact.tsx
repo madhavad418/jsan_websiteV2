@@ -342,7 +342,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleBack}
-                    className={`flex items-center gap-2 px-5 py-2 rounded-full font-medium text-white transition-all duration-300 ${currentStep === 1 ? 'opacity-0 pointer-events-none' : 'hover:bg-white/10'}`}
+                    className={`btn btn-outline-white btn-sm ${currentStep === 1 ? 'opacity-0 pointer-events-none' : ''}`}
                   >
                     <ChevronLeft className="w-[18px] h-[18px]" />
                     Back
@@ -353,10 +353,7 @@ export default function Contact() {
                       type="button"
                       onClick={handleNext}
                       disabled={!isStepValid()}
-                      className={`flex items-center gap-2 px-5 py-2 rounded-full font-medium transition-all duration-300 ${isStepValid()
-                        ? 'bg-white text-[#0050a9] hover:bg-white/90'
-                        : 'bg-white/30 text-white/50 cursor-not-allowed'
-                      }`}
+                      className={`btn btn-white btn-sm ${isStepValid() ? '' : 'opacity-50 cursor-not-allowed hover:translate-y-0'}`}
                     >
                       Next
                       <ChevronRight className="w-[18px] h-[18px]" />
@@ -365,10 +362,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={!isStepValid()}
-                      className={`flex items-center gap-2 px-5 py-2 rounded-full font-medium transition-all duration-300 ${isStepValid()
-                        ? 'bg-white text-[#0050a9] hover:bg-white/90'
-                        : 'bg-white/30 text-white/50 cursor-not-allowed'
-                      }`}
+                      className={`btn btn-white btn-sm ${isStepValid() ? '' : 'opacity-50 cursor-not-allowed hover:translate-y-0'}`}
                     >
                       Submit
                       <ChevronRight className="w-[18px] h-[18px]" />
@@ -409,7 +403,7 @@ export default function Contact() {
                     </div>
                     <button
                       onClick={handleCopyEmail}
-                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
                       title="Copy email"
                     >
                       {copied ? <Check className="w-5 h-5 text-white" /> : <Clipboard className="w-5 h-5 text-white" />}
@@ -430,7 +424,7 @@ export default function Contact() {
                     </div>
                     <button
                       onClick={handleCopyHrEmail}
-                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
+                      className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
                       title="Copy email"
                     >
                       {copiedHr ? <Check className="w-5 h-5 text-white" /> : <Clipboard className="w-5 h-5 text-white" />}

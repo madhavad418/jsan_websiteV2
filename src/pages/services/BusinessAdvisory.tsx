@@ -200,11 +200,11 @@ export default function BusinessAdvisory() {
             Let's discuss how our business advisory services can help you achieve your strategic objectives.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="/contact" className="btn-primary bg-[#1b497b] hover:bg-[#153a62]">
+            <a href="/contact" className="btn btn-primary">
               Schedule a Consultation
               <Play className="w-4 h-4" />
             </a>
-            <a href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-[#1b497b] text-[#1b497b] font-semibold hover:bg-[#1b497b] hover:text-white transition-colors">
+            <a href="/services" className="btn btn-secondary">
               View All Services
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>

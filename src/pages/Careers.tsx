@@ -521,8 +521,7 @@ export default function Careers() {
               <div className="flex flex-col justify-center gap-4 sm:flex-row">
                 <a
                   href="mailto:hr@jsanconsulting.com"
-                  className="group/btn relative inline-flex items-center justify-center overflow-hidden rounded-full px-7 py-3.5 font-semibold text-white shadow-[0_12px_28px_-12px_rgba(0,80,169,0.9)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-14px_rgba(0,212,255,0.85)]"
-                  style={{ background: 'linear-gradient(120deg, #012f62, #0055b4)' }}
+                  className="btn btn-primary group/btn relative overflow-hidden"
                 >
                   <span className="pointer-events-none absolute inset-0 -translate-x-full skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-[900ms] ease-out group-hover/btn:translate-x-full" />
                   <span className="relative flex items-center gap-2.5">
@@ -535,7 +534,7 @@ export default function Careers() {
 
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#0050a9]/30 px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:-translate-y-1 hover:border-[#0050a9] hover:bg-[#0050a9] hover:text-white"
+                  className="btn btn-secondary"
                 >
                   Contact Us
                 </Link>

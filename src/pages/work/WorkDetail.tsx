@@ -200,7 +200,7 @@ export default function WorkDetail() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-8 py-4 font-semibold text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+            className="btn btn-white group"
           >
             Discuss a Program
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

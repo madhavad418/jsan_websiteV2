@@ -34,7 +34,7 @@ export default function FeaturedWork() {
 
           <Link
             to="/work"
-            className="group inline-flex min-h-[52px] shrink-0 items-center gap-2.5 rounded-full bg-[#0050a9] px-8 font-semibold text-white transition-colors duration-300 hover:bg-[#013e82]"
+            className="btn btn-primary group shrink-0"
           >
             All work
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

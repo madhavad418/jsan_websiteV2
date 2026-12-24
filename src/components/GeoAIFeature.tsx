@@ -135,7 +135,7 @@ export default function GeoAIFeature() {
         <div className="mt-10">
           <Link
             to="/services/geoai-computer-vision"
-            className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#0050a9] px-8 font-semibold text-white transition-colors duration-300 hover:bg-[#013e82]"
+            className="btn btn-primary group"
           >
             Explore GeoAI
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

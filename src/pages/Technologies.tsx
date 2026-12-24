@@ -199,7 +199,7 @@ export default function Technologies() {
               </a>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-[#0050a9]/20 px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:border-[#0050a9] hover:bg-[#0050a9] hover:text-white"
+                className="btn btn-secondary group"
               >
                 Talk to an Expert
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -387,11 +387,11 @@ export default function Technologies() {
             Partner with JSAN Consulting to unlock your organization's full potential. Let's discuss how we can help you achieve your digital transformation goals.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="/contact" className="btn-primary inline-flex items-center gap-2">
+            <a href="/contact" className="btn btn-primary">
               Schedule a Consultation
               <Play className="w-4 h-4 fill-current" />
             </a>
-            <Link to="/services" className="inline-flex items-center gap-2 px-6 py-3 border-2 border-[#0050a9] text-[#0050a9] font-semibold rounded-full hover:bg-[#0050a9] hover:text-white transition-colors">
+            <Link to="/services" className="btn btn-secondary">
               View All Services
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>

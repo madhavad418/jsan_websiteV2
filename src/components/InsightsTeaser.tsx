@@ -40,7 +40,7 @@ export default function InsightsTeaser() {
           </div>
           <Link
             to="/insights"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-xl border-2 border-[#0050a9] px-6 py-3 text-sm font-semibold text-[#0050a9] transition-all duration-300 hover:bg-[#0050a9] hover:text-white"
+            className="btn btn-secondary btn-sm group shrink-0"
           >
             All Insights
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

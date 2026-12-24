@@ -65,7 +65,7 @@ export default function InHouseProducts() {
 
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+              className="btn btn-white group"
             >
               Talk to Our Team
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -136,7 +136,7 @@ export default function InHouseProducts() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+            className="btn btn-white group"
           >
             Request a Demo
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

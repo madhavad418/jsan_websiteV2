@@ -138,7 +138,7 @@ export default function News() {
             <span className="font-medium text-white/90">News &amp; Updates</span>
             <Link
               to="/contact"
-              className="group flex items-center gap-2 rounded border border-white/30 bg-white/10 px-4 py-2 text-white transition-all duration-300 hover:border-white/60 hover:bg-white/20"
+              className="btn btn-outline-white btn-sm group"
             >
               Contact
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -170,7 +170,7 @@ export default function News() {
               </span>
               <a
                 href="#newsroom"
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#0050a9] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-10px_rgba(0,212,255,0.9)]"
+                className="btn btn-white btn-sm group"
               >
                 Browse the newsroom
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -382,7 +382,7 @@ export default function News() {
                 href="https://www.linkedin.com/company/jsan-consulting"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-white text-[#0077b5] px-8 py-4 rounded font-semibold text-lg hover:bg-gray-100 transition-colors"
+                className="btn btn-white btn-lg"
               >
                 <Linkedin className="w-6 h-6" />
                 Follow JSAN
@@ -475,7 +475,7 @@ export function NewsDetail() {
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#0050a9] text-white px-6 py-3 rounded font-semibold hover:bg-[#153a62] transition-colors"
+              className="btn btn-primary"
             >
               Contact Media Relations
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

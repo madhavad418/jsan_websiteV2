@@ -205,14 +205,14 @@ export default function CareerDetail() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/careers"
-                className="inline-flex items-center justify-center gap-2 bg-[#0050a9] text-white px-6 py-3 rounded font-semibold hover:bg-[#153a62] transition-colors"
+                className="btn btn-primary"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Back to Careers
               </Link>
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-2 border-2 border-[#0050a9] text-[#0050a9] px-6 py-3 rounded font-semibold hover:bg-[#0050a9] hover:text-white transition-colors"
+                className="btn btn-secondary"
               >
                 Go to Homepage
               </Link>
@@ -340,7 +340,7 @@ export default function CareerDetail() {
                     </p>
                     <Link
                       to="/careers"
-                      className="inline-flex items-center justify-center gap-2 mt-6 border-2 border-[#0050a9] text-[#0050a9] px-5 py-2.5 rounded font-semibold hover:bg-[#0050a9] hover:text-white transition-colors"
+                      className="btn btn-secondary mt-6"
                     >
                       <ArrowLeft className="w-5 h-5" />
                       View other openings
@@ -536,11 +536,7 @@ export default function CareerDetail() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-4 rounded font-semibold transition-colors ${
-                      isSubmitting
-                        ? 'bg-gray-400 text-white cursor-not-allowed'
-                        : 'bg-[#0050a9] text-white hover:bg-[#153a62]'
-                    }`}
+                    className={`btn btn-primary btn-lg w-full ${isSubmitting ? 'opacity-50 cursor-not-allowed hover:translate-y-0' : ''}`}
                   >
                     {isSubmitting ? (
                       <span className="flex items-center justify-center gap-2">

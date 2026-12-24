@@ -122,11 +122,11 @@ export default function Government() {
               Modernizing public services with secure, scalable technology that puts citizens first while ensuring compliance and operational efficiency.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="inline-flex items-center gap-3 bg-white text-[#0050a9] hover:bg-gray-100 px-8 py-4 font-semibold rounded-lg transition-all hover:gap-4">
+              <Link to="/contact" className="btn btn-white">
                 Discuss a Public-Sector Program
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link to="/services" className="inline-flex items-center gap-3 border-2 border-white/40 hover:bg-white/10 text-white px-8 py-4 font-semibold rounded-lg transition-colors">
+              <Link to="/services" className="btn btn-outline-white">
                 View Our Services
                 <Play className="w-5 h-5" />
               </Link>
@@ -277,7 +277,7 @@ export default function Government() {
               </p>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 bg-white text-[#0050a9] hover:bg-gray-100 px-8 py-4 font-semibold rounded-lg transition-all hover:gap-4"
+                className="btn btn-white"
               >
                 Discuss Your Project
                 <ArrowRight className="w-5 h-5" />
@@ -307,14 +307,14 @@ export default function Government() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3 bg-[#0050a9] text-white hover:bg-[#1b497b] px-8 py-4 font-semibold rounded-lg transition-all hover:gap-4"
+              className="btn btn-primary"
             >
               Schedule a Consultation
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               to="/industries"
-              className="inline-flex items-center gap-3 border-2 border-[#0050a9] text-[#0050a9] hover:bg-[#0050a9] hover:text-white px-8 py-4 font-semibold rounded-lg transition-colors"
+              className="btn btn-secondary"
             >
               View All Industries
               <Play className="w-5 h-5" />

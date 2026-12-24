@@ -119,7 +119,7 @@ export default function JsanGeoDiscover() {
                   </a>
                   <a
                     href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-lg border-2 border-[#0050a9]/20 px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:border-[#0050a9] hover:bg-[#0050a9] hover:text-white"
+                    className="btn btn-secondary group"
                   >
                     Book a Walkthrough
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -369,11 +369,11 @@ export default function JsanGeoDiscover() {
                 scaling it as far as you need.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <a href="/contact" className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-700 to-cyan-600 text-white font-semibold rounded-xl hover:shadow-xl hover:shadow-blue-600/30 transition-all duration-300 hover:-translate-y-1">
+                <a href="/contact" className="btn btn-primary group">
                   Start a Benchmark
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>
-                <a href="/in-house-apps" className="group inline-flex items-center gap-2 px-8 py-4 border-2 border-[#1b497b] text-[#1b497b] font-semibold rounded-xl hover:bg-[#1b497b] hover:text-white transition-all duration-300">
+                <a href="/in-house-apps" className="btn btn-secondary group">
                   View All Products
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </a>

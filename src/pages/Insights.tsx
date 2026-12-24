@@ -355,7 +355,7 @@ export default function Insights() {
                 href="https://www.linkedin.com/company/jsan-consulting-group/posts/?feedView=all"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded bg-white px-8 py-4 text-lg font-semibold text-[#0077b5] transition-colors hover:bg-gray-100"
+                className="btn btn-white btn-lg"
               >
                 <Linkedin className="h-6 w-6" />
                 Follow JSAN

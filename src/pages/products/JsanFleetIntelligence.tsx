@@ -389,14 +389,14 @@ export default function JsanFleetIntelligence() {
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               to="/contact"
-              className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-lg bg-[#0050a9] px-8 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#013e82]"
+              className="btn btn-primary group"
             >
               Request a walkthrough
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <a
               href="#how-it-works"
-              className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-lg border border-[#0a1a3a]/25 bg-white/60 px-8 font-semibold text-[#0a1a3a] backdrop-blur-sm transition-colors duration-300 hover:bg-white"
+              className="btn btn-secondary"
             >
               See how it works
             </a>
@@ -892,7 +892,7 @@ export default function JsanFleetIntelligence() {
           </p>
           <Link
             to="/contact"
-            className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-white px-8 font-semibold text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+            className="btn btn-white group"
           >
             Talk to our team
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

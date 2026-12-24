@@ -82,7 +82,7 @@ export default function Work() {
 
               <Link
                 to="/products/fleet-intelligence"
-                className="group inline-flex min-h-[52px] items-center gap-2.5 rounded-lg bg-white px-8 font-semibold text-[#012f62] shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+                className="btn btn-white group"
               >
                 Explore the platform
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

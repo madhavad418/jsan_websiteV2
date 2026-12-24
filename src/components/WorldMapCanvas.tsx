@@ -465,7 +465,7 @@ export default function WorldMap() {
                 <button
                   onClick={() => setExpanded(false)}
                   aria-label="Close expanded map"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/60 hover:bg-[#00d4ff]/20"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/60 hover:bg-[#00d4ff]/20"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -526,7 +526,7 @@ export default function WorldMap() {
               <div className="absolute right-4 top-4 z-10 flex flex-col gap-1.5">
                 <button
                   onClick={() => setExpanded((v) => !v)}
-                  className="mb-1 flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#012f62]/70 text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
+                  className="mb-1 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#012f62]/70 text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
                   aria-label={expanded ? 'Collapse map' : 'Expand map'}
                   title={expanded ? 'Collapse map' : 'Expand map'}
                 >
@@ -534,14 +534,14 @@ export default function WorldMap() {
                 </button>
                 <button
                   onClick={handleZoomIn}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#012f62]/70 text-xl font-bold leading-none text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#012f62]/70 text-xl font-bold leading-none text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
                   aria-label="Zoom in"
                 >
                   +
                 </button>
                 <button
                   onClick={handleZoomOut}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#012f62]/70 text-xl font-bold leading-none text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#012f62]/70 text-xl font-bold leading-none text-white backdrop-blur-md transition-all hover:border-[#00d4ff]/50 hover:bg-[#00d4ff]/20"
                   aria-label="Zoom out"
                 >
                   −

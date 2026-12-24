@@ -203,7 +203,7 @@ export default function StaffingSolutionsSubService() {
                   </div>
                 ))}
               </div>
-              <a href="/contact" className="btn-primary">Discuss Your Needs<ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
+              <a href="/contact" className="btn btn-primary">Discuss Your Needs<ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
             </div>
             <div className="space-y-6">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/10">

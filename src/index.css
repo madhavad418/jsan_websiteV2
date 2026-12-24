@@ -231,108 +231,82 @@ body::-webkit-scrollbar {
    BUTTON STYLES
    ============================================ */
 
-/* Base button styles */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: var(--font-family);
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-base);
+/* One button system for the whole site: fully rounded pills that share
+   height, padding, type and motion. Kept in the components layer so layout
+   utilities (w-full, hidden sm:inline-flex, mt-6 ...) still apply on top. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 32px;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
+      box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid #0050a9; outline-offset: 3px; }
+  .btn:disabled, .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn > svg { flex-shrink: 0; transition: transform 0.3s ease; }
+  .btn:hover > svg:last-child:not(:first-child) { transform: translateX(4px); }
+
+  /* Solid blue: the main call to action on light sections */
+  .btn-primary {
+    background-color: #0050a9;
+    color: #fff;
+    box-shadow: 0 14px 28px -16px rgba(0, 80, 169, 0.75);
+  }
+  .btn-primary:hover { background-color: #013e82; color: #fff; box-shadow: 0 18px 32px -16px rgba(0, 80, 169, 0.85); }
+
+  /* Blue outline: the second action on light sections */
+  .btn-secondary {
+    background-color: transparent;
+    border-color: rgba(0, 80, 169, 0.3);
+    color: #0050a9;
+  }
+  .btn-secondary:hover { background-color: #0050a9; border-color: #0050a9; color: #fff; }
+
+  /* White: the main call to action on dark or blue sections */
+  .btn-white {
+    background-color: #fff;
+    color: #0050a9;
+    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.55);
+  }
+  .btn-white:hover { background-color: #eef5ff; color: #013e82; box-shadow: 0 18px 34px -14px rgba(0, 212, 255, 0.55); }
+  .btn-white:focus-visible, .btn-outline-white:focus-visible { outline-color: #fff; }
+
+  /* White outline: the second action on dark or blue sections */
+  .btn-outline-white {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+  }
+  .btn-outline-white:hover { background-color: rgba(255, 255, 255, 0.12); border-color: #fff; color: #fff; }
+
+  /* Sizes */
+  .btn-sm { min-height: 44px; padding: 0 22px; font-size: 14px; gap: 8px; }
+  .btn-lg { min-height: 58px; padding: 0 40px; font-size: 17px; }
+
+  @media (max-width: 640px) {
+    .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
+    .btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+    .btn-lg { min-height: 52px; padding: 0 30px; font-size: 16px; }
+  }
 }
 
-/* Primary Button - Solid background */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: var(--jsan-primary);
-  color: white;
-  font-family: var(--font-family);
-  font-size: var(--text-body);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.btn-primary:hover {
-  background-color: var(--jsan-primary-hover);
-  transform: translateX(4px);
-}
-
-/* Secondary Button - Outline style */
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: transparent;
-  color: var(--jsan-primary);
-  font-family: var(--font-family);
-  font-size: var(--text-body);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--jsan-primary);
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.btn-secondary:hover {
-  background-color: var(--jsan-primary);
-  color: white;
-}
-
-/* White Button (for dark backgrounds) */
-.btn-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: white;
-  color: var(--jsan-primary);
-  font-family: var(--font-family);
-  font-size: var(--text-body);
-  font-weight: 600;
-  border-radius: var(--radius-lg);
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.btn-white:hover {
-  background-color: #f0f0f0;
-}
-
-/* Outline White Button (for dark backgrounds) */
-.btn-outline-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  background-color: transparent;
-  color: white;
-  font-family: var(--font-family);
-  font-size: var(--text-body);
-  font-weight: 600;
-  border-radius: var(--radius-lg);
-  border: 2px solid white;
-  cursor: pointer;
-  transition: all var(--transition-base);
-}
-
-.btn-outline-white:hover {
-  background-color: white;
-  color: var(--jsan-primary);
-}
-
-/* Link Button - Text link with arrow */
+/* Text link with arrow */
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -348,43 +322,7 @@ body::-webkit-scrollbar {
   padding: 0;
   cursor: pointer;
 }
-
-.btn-link:hover {
-  gap: 12px;
-}
-
-/* Link Button - White variant */
-.btn-link-white {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: white;
-  font-family: var(--font-family);
-  font-size: var(--text-body-lg);
-  font-weight: 600;
-  text-decoration: none;
-  transition: all var(--transition-base);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.btn-link-white:hover {
-  gap: 12px;
-  color: var(--jsan-accent);
-}
-
-/* Button Size Variants */
-.btn-sm {
-  padding: 10px 20px;
-  font-size: var(--text-small);
-}
-
-.btn-lg {
-  padding: 18px 36px;
-  font-size: var(--text-body-lg);
-}
+.btn-link:hover { gap: 12px; }
 
 /* ============================================
    HERO & CAROUSEL STYLES
@@ -1305,13 +1243,6 @@ body::-webkit-scrollbar {
     padding-right: 16px;
   }
 
-  .btn-primary,
-  .btn-secondary,
-  .btn-white,
-  .btn-outline-white {
-    padding: 12px 24px;
-    font-size: var(--text-small);
-  }
 }
 
 @media (max-width: 480px) {
@@ -1347,46 +1278,12 @@ a[href*="elfsight.com"][style] {
 /* ============================================
    GTRANSLATE WIDGET
    ============================================ */
-.gtranslate_wrapper {
-  z-index: 99 !important;
-  position: relative;
-}
-
-/* Brand the third-party switcher so it stops looking like a bolted-on widget */
+/* The floating flag widget is replaced by the header's LanguageSwitcher, which calls
+   GTranslate's doGTranslate(). The wrapper stays in the DOM so the script still mounts. */
+.gtranslate_wrapper,
+.gt_switcher_wrapper,
 .gt_float_switcher {
-  border-radius: 10px !important;
-  box-shadow: 0 10px 26px -10px rgba(1, 47, 98, 0.5) !important;
-  border: 1px solid rgba(0, 80, 169, 0.15) !important;
-  overflow: hidden !important;
-  font-family: var(--font-family) !important;
-}
-
-.gt_float_switcher .gt-selected .gt-current-lang {
-  color: var(--jsan-primary) !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
-  letter-spacing: 0.01em;
-}
-
-@media (max-width: 1023px) {
-  .gtranslate_wrapper,
-  .gt_float_switcher,
-  .gt-current-lang,
-  .gt_switcher,
-  .gt_switcher_wrapper,
-  .gt_float_switcher .gt-selected,
-  div[class*="gt_float"],
-  div[class*="gt_switcher"],
-  div[class*="gtranslate"] {
-    bottom: 75px !important;
-  }
-
-  .gt_float_switcher,
-  div[class*="gt_float"] {
-    position: fixed !important;
-    bottom: 75px !important;
-    z-index: 99 !important;
-  }
+  display: none !important;
 }
 
 /* ============================================
@@ -1986,4 +1883,52 @@ img[src*="logo" i] {
 @keyframes chatSpinIn {
   from { transform: rotate(-90deg) scale(0.6); opacity: 0; }
   to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* ============================================
+   SMOOTHNESS
+   Small, consistent motion across the site. Wheel scrolling is eased by
+   <SmoothScroll />; these rules cover page changes, images and hover states.
+   ============================================ */
+
+/* Links, buttons and fields ease between states instead of snapping. In the base
+   layer so any element with its own Tailwind transition keeps it. */
+@layer base {
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role='button'],
+  [role='tab'],
+  [role='option'] {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, opacity;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Page changes: the new page's content fades in under a steady header. Opacity
+   only, and no fill mode, so nothing is left styled once it finishes. */
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+}
+.page-transition > div > :not(header):not(.fixed) {
+  animation: pageFadeIn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Lazy images fade in once they have loaded (see OptimizedImage). */
+@keyframes imageFadeIn {
+  from { opacity: 0; }
+}
+img[data-image-fade] {
+  animation: imageFadeIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition > div > :not(header):not(.fixed),
+  img[data-image-fade] {
+    animation: none;
+  }
 }

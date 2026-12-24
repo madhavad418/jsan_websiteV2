@@ -306,7 +306,7 @@ export default function About() {
 
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-[#0050a9]/20 px-7 py-3.5 font-semibold text-[#0050a9] transition-all duration-300 hover:border-[#0050a9] hover:bg-[#0050a9] hover:text-white"
+                className="btn btn-secondary group"
               >
                 Get in Touch
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -770,7 +770,7 @@ export default function About() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-10 py-4 bg-[#0050a9] text-white font-semibold rounded-full hover:bg-[#003d82] hover:shadow-xl hover:shadow-[#0050a9]/20 transition-all text-lg"
+            className="btn btn-primary btn-lg"
           >
             Start a Conversation
             <ArrowRight className="w-5 h-5" />

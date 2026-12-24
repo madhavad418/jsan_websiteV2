@@ -174,14 +174,14 @@ export default function Industries() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#industries"
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-[#0050a9] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100"
+                className="btn btn-white group"
               >
                 Browse Industries
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg border-2 border-white/40 px-5 py-3 text-[15px] font-semibold sm:px-7 sm:py-3.5 sm:text-base text-white transition-all duration-300 hover:border-white hover:bg-white/10"
+                className="btn btn-outline-white group"
               >
                 Talk to JSAN
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -350,14 +350,14 @@ export default function Industries() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3 bg-white text-[#0050a9] hover:bg-gray-100 px-8 py-4 font-semibold rounded-lg transition-all hover:gap-4"
+              className="btn btn-white"
             >
               Schedule a Consultation
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center gap-3 border-2 border-white/40 hover:bg-white/10 text-white px-8 py-4 font-semibold rounded-lg transition-colors"
+              className="btn btn-outline-white"
             >
               View Our Services
               <Play className="w-5 h-5" />

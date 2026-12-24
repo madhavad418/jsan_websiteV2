@@ -28,7 +28,9 @@ function ScrollToTop() {
       return
     }
 
-    window.scrollTo(0, 0)
+    // Stop any glide still running from the previous page, then jump to the top.
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true })
+    else window.scrollTo(0, 0)
   }, [pathname, hash])
 
   return null

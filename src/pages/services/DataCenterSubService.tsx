@@ -320,7 +320,7 @@ export default function DataCenterSubService() {
                 ))}
               </div>
 
-              <a href="/contact" className="btn-primary">
+              <a href="/contact" className="btn btn-primary">
                 Discuss Your Project
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>

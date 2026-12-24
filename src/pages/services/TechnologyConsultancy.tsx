@@ -108,11 +108,11 @@ export default function TechnologyConsultancy() {
                 Modernize how your business runs on technology. We help enterprises navigate digital transformation, modernize infrastructure, and unlock new capabilities.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href="/contact" className="btn-primary bg-[#1b497b] hover:bg-[#153a62]">
+                <a href="/contact" className="btn btn-primary">
                   Start Your Journey
                   <Play className="w-4 h-4" />
                 </a>
-                <a href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 text-white font-semibold hover:bg-white/10 transition-colors">
+                <a href="/services" className="btn btn-outline-white">
                   All Services
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
@@ -258,11 +258,11 @@ export default function TechnologyConsultancy() {
             Let's discuss how our technology consultancy can accelerate your digital transformation and drive business growth.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="/contact" className="btn-primary bg-[#1b497b] hover:bg-[#153a62]">
+            <a href="/contact" className="btn btn-primary">
               Schedule a Consultation
               <Play className="w-4 h-4" />
             </a>
-            <a href="/services" className="inline-flex items-center gap-2 px-6 py-3 border border-[#1b497b] text-[#1b497b] font-semibold hover:bg-[#1b497b] hover:text-white transition-colors">
+            <a href="/services" className="btn btn-secondary">
               View All Services
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
