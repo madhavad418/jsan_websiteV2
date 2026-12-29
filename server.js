@@ -42,10 +42,10 @@ const GONE = new Set(gone.map((g) => g.path))
 
 /**
  * Valid ids per manifest-checked section, written at build time by sync-redirects.
- * A /careers/<id> that is not in here is a removed or invented listing, and must not be
- * answered with 200 + "Job Not Found".
+ * A /blogs/<id> that is not in here is a removed or invented page, and must not be
+ * answered with 200 + "Not Found".
  */
-let manifest = { careers: [] }
+let manifest = {}
 try {
   manifest = JSON.parse(
     await fsp.readFile(join(ROOT, 'route-manifest.json'), 'utf8')

@@ -7,7 +7,7 @@ const base = process.env.AUDIT_BASE_URL || 'http://localhost:8080'
 const manifest = JSON.parse(await fs.readFile('public/route-manifest.json', 'utf8'))
 const sitemap = await fs.readFile('public/sitemap.xml', 'utf8')
 const routes = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname))
-for (const group of ['careers', 'blogs', 'news', 'work', 'capabilities', 'technologies']) {
+for (const group of ['blogs', 'news', 'work', 'capabilities', 'technologies']) {
   for (const slug of manifest[group]) routes.add(`/${group}/${slug}`)
 }
 for (const pattern of manifest.routes) {

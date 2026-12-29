@@ -100,9 +100,9 @@ Before the migration is called finished:
 The careers detail page used to answer a removed listing with **200 OK and "Job Not
 Found"** in the body  the exact soft-404 pattern to avoid. Now:
 
-- valid ids come from `public/route-manifest.json`, generated at build time from
-  `src/data/jobs.ts`;
-- an id that is not in the manifest gets a **404**;
+- listings are live data from RecruitFlow (`public/api/website-jobs.php`), so the server
+  cannot know the valid ids at build time and answers 200 for any `/careers/<id>`;
+- an id that is not in the live list renders the Not Found page, marked **noindex**;
 - a listing that has been deliberately retired goes in `gone` in the config and gets a
   **410**:
 
@@ -112,7 +112,7 @@ export const gone = [
 ]
 ```
 
-The same manifest check covers `/blogs`, `/news`, `/work`, `/capabilities` and
+A manifest check generated at build time covers `/blogs`, `/news`, `/work`, `/capabilities` and
 `/technologies`.
 
 ## Verifying a deploy
@@ -123,6 +123,5 @@ npm run build && npm start          # or hit the deployed host
 curl -sI https://www.jsanconsulting.com/about              | head -2   # 301 -> /company
 curl -sI https://www.jsanconsulting.com/blogs              | head -2   # 301 -> /insights
 curl -sI https://www.jsanconsulting.com/blogs/<real-slug>  | head -2   # 200, must NOT redirect
-curl -sI https://www.jsanconsulting.com/careers/not-a-job  | head -2   # 404
 curl -sI https://www.jsanconsulting.com/nonexistent        | head -2   # 404
 ```

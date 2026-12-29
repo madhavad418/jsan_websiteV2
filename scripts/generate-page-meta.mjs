@@ -5,7 +5,8 @@
  *
  * Sources, in the same precedence the router uses:
  *   - src/data/staticPageMeta.ts          pages whose copy lives in a component
- *   - capability pillars, deep dives, capabilities, work, blogs, news and jobs data
+ *   - capability pillars, deep dives, capabilities, work, blogs and news data (jobs are live
+ *     data from RecruitFlow, so a role is titled from its rendered heading instead)
  *
  * Seo.tsx applies the result to <title>, the meta description and the Open Graph /
  * Twitter tags on every navigation.
@@ -53,7 +54,6 @@ const { capabilities } = await importData('src/data/capabilities.ts')
 const { caseStudies } = await importData('src/data/work.ts')
 const blogsModule = await importData('src/data/blogs.ts')
 const { newsArticles } = await importData('src/data/news.ts')
-const { jobs } = await importData('src/data/jobs.ts')
 
 const meta = {}
 const dataDriven = new Set()
@@ -81,7 +81,6 @@ for (const b of blogsModule.default ?? blogsModule.blogs ?? []) {
   if (!b.hidden) put(`/blogs/${b.slug}`, `${b.title} | JSAN Insights`, b.excerpt)
 }
 for (const n of newsArticles) put(`/news/${n.slug}`, `${n.title} | JSAN News`, n.description)
-for (const j of jobs) put(`/careers/${j.id}`, `${j.title} | Careers at JSAN`, j.description)
 
 /* ------------------------------------------------------------------ validation */
 

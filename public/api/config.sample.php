@@ -26,6 +26,11 @@ return array(
   // One-time token required to run migrate.php (then you can blank it out).
   'setup_token'  => 'REPLACE_WITH_RANDOM_SETUP_TOKEN',
 
+  // Careers listings (api/website-jobs.php). Without this the careers page shows no jobs.
+  'recruitflow' => array(
+    'token' => 'REPLACE_WITH_RECRUITFLOW_TOKEN',
+  ),
+
   /*
    * Optional: LinkedIn company posts for the header news ticker (api/linkedin.php).
    * Set ONE source. Leave the whole block out and the ticker uses the announcements

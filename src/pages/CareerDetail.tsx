@@ -1,13 +1,12 @@
 ﻿import { useState, useRef } from 'react'
 import NotFound from './NotFound'
 import { useParams, Link } from 'react-router-dom'
-import { MapPin, Clock, Building, ArrowLeft, CheckCircle, Upload, FileText, X } from 'lucide-react'
+import { MapPin, Clock, Building, Briefcase, Users, ArrowLeft, CheckCircle, Upload, FileText, X } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import MobileNav from '../components/MobileNav'
 
-import { jobsData } from '../data/jobs'
-import { useJobs } from '../lib/useContent'
+import { parseDescription, useOpenRoles } from '../lib/openRoles'
 
 const hearAboutOptions = [
   'Select an option',
@@ -58,8 +57,8 @@ export default function CareerDetail() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
 
-  const jobs = useJobs()
-  const job = jobId ? (jobs.find(j => j.id === jobId) || jobsData[jobId] || null) : null
+  const { roles, status, retry } = useOpenRoles()
+  const job = roles.find(j => j.id === jobId) ?? null
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {}
@@ -185,8 +184,35 @@ export default function CareerDetail() {
     }
   }
 
-  // A listing that has been taken down is genuinely gone, not a styled 200. NotFound
-  // marks the view noindex; server.js returns the matching 404/410 for the same URL.
+  // Until the list has loaded, an unknown id is not yet a missing one.
+  if (!job && status !== 'ready') {
+    return (
+      <div className="min-h-screen bg-white">
+        <Header />
+        <div className="mx-auto min-h-[60vh] max-w-7xl px-6 pb-20 pt-44">
+          {status === 'loading' ? (
+            <div className="animate-pulse space-y-5" role="status" aria-label="Loading position">
+              <div className="h-10 w-2/3 rounded bg-gray-200" />
+              <div className="h-5 w-1/3 rounded bg-gray-100" />
+              <div className="h-40 rounded bg-gray-100" />
+            </div>
+          ) : (
+            <div className="py-16 text-center" role="alert">
+              <p className="mb-6 text-lg text-gray-600">We couldn't load this position just now.</p>
+              <div className="flex flex-col justify-center gap-4 sm:flex-row">
+                <button type="button" onClick={retry} className="btn btn-primary">Try again</button>
+                <Link to="/careers" className="btn btn-secondary">Back to Careers</Link>
+              </div>
+            </div>
+          )}
+        </div>
+        <Footer />
+        <MobileNav />
+      </div>
+    )
+  }
+
+  // A listing that has been taken down is genuinely gone; NotFound marks the view noindex.
   if (!job) return <NotFound />
 
   if (submitSuccess) {
@@ -224,6 +250,8 @@ export default function CareerDetail() {
     )
   }
 
+  const blocks = parseDescription(job.description, job.title)
+
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -245,31 +273,33 @@ export default function CareerDetail() {
             <h1 className="text-white text-[36px] lg:text-[48px] font-bold leading-tight">
               {job.title}
             </h1>
-            <span className="bg-white/20 text-white px-4 py-1 text-sm font-medium rounded">
-              {job.level}
-            </span>
-            <span className={`px-4 py-1 text-sm font-medium rounded ${
-              job.type === 'Full-time' ? 'bg-green-500/30 text-green-100' :
-              job.type === 'Contract' ? 'bg-orange-500/30 text-orange-100' :
-              'bg-blue-500/30 text-blue-100'
-            }`}>
-              {job.type}
-            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-white/80">
-            <span className="flex items-center gap-2">
-              <MapPin className="w-5 h-5" />
-              {job.location}
-            </span>
-            <span className="flex items-center gap-2">
-              <Building className="w-5 h-5" />
-              {job.department}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="w-5 h-5" />
-              Posted {job.posted}
-            </span>
+            {job.location && (
+              <span className="flex items-center gap-2">
+                <MapPin className="w-5 h-5" />
+                {job.location}
+              </span>
+            )}
+            {job.experience && (
+              <span className="flex items-center gap-2">
+                <Briefcase className="w-5 h-5" />
+                {job.experience} experience
+              </span>
+            )}
+            {job.openings > 0 && (
+              <span className="flex items-center gap-2">
+                <Users className="w-5 h-5" />
+                {job.openings} {job.openings === 1 ? 'opening' : 'openings'}
+              </span>
+            )}
+            {job.posted && (
+              <span className="flex items-center gap-2">
+                <Clock className="w-5 h-5" />
+                Posted {job.posted}
+              </span>
+            )}
           </div>
         </div>
       </section>
@@ -280,50 +310,44 @@ export default function CareerDetail() {
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Job Details */}
             <div className="lg:col-span-2 space-y-10">
-              {/* Description */}
-              <div>
-                <h2 className="text-[24px] font-bold text-[#0050a9] mb-4">About This Role</h2>
-                <p className="text-gray-700 text-lg leading-relaxed">{job.fullDescription}</p>
+              <div className="space-y-4">
+                {/* Most descriptions bring their own headings; give the rest one. */}
+                {blocks[0]?.kind !== 'heading' && (
+                  <h2 className="text-[24px] font-bold text-[#0050a9]">About This Role</h2>
+                )}
+                {blocks.map((block, index) => {
+                  if (block.kind === 'heading') {
+                    return <h2 key={index} className="pt-6 text-[24px] font-bold text-[#0050a9] first:pt-0">{block.text}</h2>
+                  }
+                  if (block.kind === 'subheading') {
+                    return <h3 key={index} className="pt-2 text-lg font-bold text-gray-900">{block.text}</h3>
+                  }
+                  if (block.kind === 'list') return (
+                    <ul key={index} className="space-y-3">
+                      {block.items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <CheckCircle className="w-5 h-5 text-[#0050a9] mt-0.5 flex-shrink-0" />
+                          <span className="text-gray-700">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                  return <p key={index} className="text-gray-700 text-lg leading-relaxed">{block.text}</p>
+                })}
               </div>
 
-              {/* Requirements */}
-              <div>
-                <h2 className="text-[24px] font-bold text-[#0050a9] mb-4">Requirements</h2>
-                <ul className="space-y-3">
-                  {job.requirements.map((req, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-[#0050a9] mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">{req}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Qualifications */}
-              <div>
-                <h2 className="text-[24px] font-bold text-[#0050a9] mb-4">Qualifications</h2>
-                <ul className="space-y-3">
-                  {job.qualifications.map((qual, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-[#0050a9] mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">{qual}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Benefits */}
-              <div>
-                <h2 className="text-[24px] font-bold text-[#0050a9] mb-4">What We Offer</h2>
-                <ul className="grid md:grid-cols-2 gap-3">
-                  {job.benefits.map((benefit, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700">{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {job.skills.length > 0 && (
+                <div>
+                  <h2 className="text-[24px] font-bold text-[#0050a9] mb-4">Key Skills</h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {job.skills.map((skill) => (
+                      <li key={skill} className="rounded-full bg-[#e8f4fc] px-4 py-1.5 text-sm font-semibold text-[#0050a9]">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* Application Form */}

@@ -449,6 +449,9 @@ export default function AdminApp() {
 
             {tab === 'jobs' && (
               <div className="bg-white rounded-2xl shadow divide-y">
+                <p className="p-4 text-sm text-amber-800 bg-amber-50 rounded-t-2xl">
+                  The careers page now shows jobs from RecruitFlow. Changes made here no longer appear on the website.
+                </p>
                 {jobs.map((j) => (
                   <div key={j.id} className="flex items-center gap-4 p-4">
                     <div className="flex-1 min-w-0">

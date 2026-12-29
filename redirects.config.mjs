@@ -204,7 +204,6 @@ export const gone = []
  * See scripts/sync-redirects.mjs, which writes public/route-manifest.json.
  */
 export const manifestChecked = [
-  '/careers',
   '/blogs',
   '/news',
   '/work',

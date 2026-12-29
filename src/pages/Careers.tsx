@@ -1,13 +1,13 @@
 import OptimizedImage from '../components/OptimizedImage'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Briefcase, Clock, Users, Globe, GraduationCap, Heart, Sparkles, Search, Filter, ArrowRight, Building, X, Send } from 'lucide-react'
+import { MapPin, Briefcase, Clock, Users, Globe, GraduationCap, Heart, Sparkles, Search, ArrowRight, Building, X, Send } from 'lucide-react'
 import { totals } from '../config/countAllocations'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import MobileNav from '../components/MobileNav'
 import SplitQuoteHero from '../components/SplitQuoteHero'
-import { useJobs } from '../lib/useContent'
+import { useOpenRoles } from '../lib/openRoles'
 import StatsBand from '../components/StatsBand'
 import FilterDropdown from '../components/FilterDropdown'
 import { useInView } from '../lib/useCountUp'
@@ -60,45 +60,36 @@ const hiringSteps = [
 ]
 
 export default function Careers() {
-  const [selectedDepartment, setSelectedDepartment] = useState('All Departments')
   const [selectedLocation, setSelectedLocation] = useState('All Locations')
-  const [selectedType, setSelectedType] = useState('All Types')
   const [searchQuery, setSearchQuery] = useState('')
   const [visibleCount, setVisibleCount] = useState(8)
   const { ref: processRef, inView: processInView } = useInView<HTMLElement>()
 
-  const jobOpenings = useJobs()
+  const { roles: jobOpenings, status, retry } = useOpenRoles()
   const uniq = (arr: string[]) => Array.from(new Set(arr.filter(Boolean)))
-  const departments = ['All Departments', ...uniq(jobOpenings.map(j => j.department)).sort()]
   const locations = ['All Locations', ...uniq(jobOpenings.map(j => j.location))]
-  const types = ['All Types', ...uniq(jobOpenings.map(j => j.type))]
-  const stats = [...baseStats, { number: String(jobOpenings.length), label: 'Open Positions' }]
+  const openCount = jobOpenings.filter(j => !j.filled).length
+  const stats = openCount > 0 ? [...baseStats, { number: String(openCount), label: 'Open Positions' }] : baseStats
 
   const activeFilters = [
-    selectedDepartment !== 'All Departments' && { label: selectedDepartment, clear: () => setSelectedDepartment('All Departments') },
     selectedLocation !== 'All Locations' && { label: selectedLocation, clear: () => setSelectedLocation('All Locations') },
-    selectedType !== 'All Types' && { label: selectedType, clear: () => setSelectedType('All Types') },
     searchQuery.trim() !== '' && { label: `"${searchQuery}"`, clear: () => setSearchQuery('') },
   ].filter(Boolean) as { label: string; clear: () => void }[]
 
   const clearAllFilters = () => {
-    setSelectedDepartment('All Departments')
     setSelectedLocation('All Locations')
-    setSelectedType('All Types')
     setSearchQuery('')
   }
 
   useEffect(() => {
     setVisibleCount(8)
-  }, [searchQuery, selectedDepartment, selectedLocation, selectedType])
+  }, [searchQuery, selectedLocation])
 
   const filteredJobs = jobOpenings.filter(job => {
-    const matchesDepartment = selectedDepartment === 'All Departments' || job.department === selectedDepartment
     const matchesLocation = selectedLocation === 'All Locations' || job.location === selectedLocation
-    const matchesType = selectedType === 'All Types' || job.type === selectedType
-    const matchesSearch = job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         job.description.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesDepartment && matchesLocation && matchesType && matchesSearch
+    const matchesSearch = [job.id, job.title, job.location, job.description, ...job.skills]
+      .join('\n').toLowerCase().includes(searchQuery.trim().toLowerCase())
+    return matchesLocation && matchesSearch
   })
 
   return (
@@ -220,9 +211,9 @@ export default function Careers() {
 
           {/* Filters */}
           <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-[0_16px_40px_-24px_rgba(0,80,169,0.5)] lg:p-6">
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-3 md:grid-cols-3">
               {/* Search */}
-              <div className="group relative lg:col-span-2">
+              <div className="group relative md:col-span-2">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 transition-colors duration-300 group-focus-within:text-[#0050a9]" />
                 <input
                   type="text"
@@ -242,10 +233,7 @@ export default function Careers() {
                 )}
               </div>
 
-              {/* Selects */}
-              <FilterDropdown icon={Filter} value={selectedDepartment} options={departments} onChange={setSelectedDepartment} placeholder="All Departments" />
               <FilterDropdown icon={MapPin} value={selectedLocation} options={locations} onChange={setSelectedLocation} placeholder="All Locations" />
-              <FilterDropdown icon={Clock} value={selectedType} options={types} onChange={setSelectedType} placeholder="All Types" />
             </div>
 
             {/* Active filters */}
@@ -273,18 +261,48 @@ export default function Careers() {
           </div>
 
           {/* Results Count */}
-          <div className="flex items-center justify-between mb-6">
-            <p className="text-gray-600">
-              Showing <span className="font-semibold text-[#0050a9]">{filteredJobs.length}</span> positions
-            </p>
+          <div className="my-6 min-h-6" aria-live="polite">
+            {status === 'ready' && jobOpenings.length > 0 && (
+              <p className="text-gray-600">
+                Showing <span className="font-semibold text-[#0050a9]">{filteredJobs.length}</span>{' '}
+                {filteredJobs.length === 1 ? 'position' : 'positions'}
+              </p>
+            )}
           </div>
+
+          {status === 'loading' && (
+            <div className="space-y-4" role="status" aria-label="Loading open positions">
+              {[0, 1, 2].map((n) => (
+                <div key={n} className="animate-pulse rounded-2xl border border-gray-200 p-6">
+                  <div className="mb-4 h-6 w-1/3 rounded bg-gray-200" />
+                  <div className="mb-3 h-4 w-3/4 rounded bg-gray-100" />
+                  <div className="h-4 w-1/2 rounded bg-gray-100" />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div className="rounded-lg bg-gray-50 px-6 py-16 text-center" role="alert">
+              <Briefcase className="mx-auto mb-4 h-16 w-16 text-[#0050a9]/40" />
+              <p className="mb-4 text-lg text-gray-600">We couldn't load our open positions just now.</p>
+              <button onClick={retry} className="font-semibold text-[#0050a9] hover:underline">Try again</button>
+            </div>
+          )}
+
+          {status === 'ready' && jobOpenings.length === 0 && (
+            <div className="rounded-lg bg-gray-50 px-6 py-16 text-center">
+              <Briefcase className="mx-auto mb-4 h-16 w-16 text-[#0050a9]/40" />
+              <p className="text-lg text-gray-600">There are no open positions right now. Please check back soon.</p>
+            </div>
+          )}
 
           {/* Job cards */}
           <div className="space-y-4">
-            {filteredJobs.slice(0, visibleCount).map((job, index) => (
+            {filteredJobs.slice(0, visibleCount).map((job) => (
               <Link
-                key={index}
-                to={`/careers/${job.id}`}
+                key={job.id}
+                to={`/careers/${encodeURIComponent(job.id)}`}
                 className="group relative block overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#0050a9]/30 hover:shadow-[0_20px_44px_-20px_rgba(0,80,169,0.6)]"
               >
                 {/* Accent rail */}
@@ -294,20 +312,11 @@ export default function Careers() {
                   <div className="flex-1">
                     <div className="mb-2 flex flex-wrap items-center gap-3">
                       <h3 className="text-xl font-bold text-[#0050a9]">{job.title}</h3>
-                      <span className="rounded-full bg-[#e8f4fc] px-3 py-1 text-xs font-semibold text-[#0050a9]">
-                        {job.level}
-                      </span>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                          job.type === 'Full-time'
-                            ? 'bg-green-100 text-green-700'
-                            : job.type === 'Contract'
-                              ? 'bg-orange-100 text-orange-700'
-                              : 'bg-blue-100 text-blue-700'
-                        }`}
-                      >
-                        {job.type}
-                      </span>
+                      {job.openings > 1 && (
+                        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                          {job.openings} openings
+                        </span>
+                      )}
                       {job.filled && (
                         <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
                           Position filled
@@ -315,21 +324,37 @@ export default function Careers() {
                       )}
                     </div>
 
-                    <p className="mb-3 text-gray-600">{job.description}</p>
+                    <p className="mb-3 line-clamp-2 text-gray-600">{job.summary}</p>
+
+                    {job.skills.length > 0 && (
+                      <ul className="mb-3 flex flex-wrap gap-2" aria-label="Key skills">
+                        {job.skills.slice(0, 6).map((skill) => (
+                          <li key={skill} className="rounded-full bg-[#e8f4fc] px-3 py-1 text-xs font-semibold text-[#0050a9]">
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-                      <span className="flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-[#0050a9]/60" />
-                        {job.location}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Briefcase className="h-4 w-4 text-[#0050a9]/60" />
-                        {job.department}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="h-4 w-4 text-[#0050a9]/60" />
-                        Posted {job.posted}
-                      </span>
+                      {job.location && (
+                        <span className="flex items-center gap-1.5">
+                          <MapPin className="h-4 w-4 text-[#0050a9]/60" />
+                          {job.location}
+                        </span>
+                      )}
+                      {job.experience && (
+                        <span className="flex items-center gap-1.5">
+                          <Briefcase className="h-4 w-4 text-[#0050a9]/60" />
+                          {job.experience} experience
+                        </span>
+                      )}
+                      {job.posted && (
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="h-4 w-4 text-[#0050a9]/60" />
+                          Posted {job.posted}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -377,17 +402,12 @@ export default function Careers() {
             </div>
           )}
 
-          {filteredJobs.length === 0 && (
+          {jobOpenings.length > 0 && filteredJobs.length === 0 && (
             <div className="text-center py-16 bg-gray-50 rounded-lg">
               <Briefcase className="w-16 h-16 text-[#0050a9]/40 mx-auto mb-4" />
               <p className="text-gray-500 text-lg mb-2">No positions found matching your criteria</p>
               <button
-                onClick={() => {
-                  setSelectedDepartment('All Departments')
-                  setSelectedLocation('All Locations')
-                  setSelectedType('All Types')
-                  setSearchQuery('')
-                }}
+                onClick={clearAllFilters}
                 className="text-[#0050a9] font-semibold hover:underline"
               >
                 Clear all filters

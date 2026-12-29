@@ -51,7 +51,7 @@ async function writeVercel() {
 
 /**
  * Sections whose pages come only from bundled data. Blogs and careers are left out: the
- * admin API can publish ids the build has never seen, and those must not 404.
+ * admin API and RecruitFlow can publish ids the build has never seen, and those must not 404.
  */
 const STATIC_SECTIONS = ['news', 'work', 'technologies']
 
@@ -163,7 +163,6 @@ const idsOf = (collection) =>
     .filter(Boolean)
 
 async function sectionIds() {
-  const jobs = await importData('src/data/jobs.ts')
   const blogs = await importData('src/data/blogs.ts')
   const news = await importData('src/data/news.ts')
   const work = await importData('src/data/work.ts')
@@ -178,7 +177,6 @@ async function sectionIds() {
   const technologies = [...techSource.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
 
   return {
-    careers: idsOf(jobs.jobs ?? jobs.default),
     blogs: idsOf(blogs.default ?? blogs.blogs),
     news: idsOf(news.newsArticles),
     work: idsOf(work.caseStudies),

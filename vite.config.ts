@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const LOADING_CSS_LINK = '<link rel="stylesheet" href="/loading.css" />'
@@ -30,38 +30,53 @@ function inlineLoadingCss() {
   }
 }
 
-export default defineConfig({
-  plugins: [react(), inlineLoadingCss()],
-  server: {
-    port: 3000,
-    open: true,
-    // In dev, proxy the PHP API to the live server so /admin works locally.
-    proxy: {
-      '/api': {
-        target: 'https://www.jsanconsulting.com',
-        changeOrigin: true,
-        secure: true,
-      },
-    },
-  },
-  build: {
-    outDir: 'dist',
-    sourcemap: false,
-    cssCodeSplit: true,
-    chunkSizeWarningLimit: 1000,
-    assetsInlineLimit: 4096,
-    minify: 'esbuild',
-    target: 'es2020',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'maps': ['maplibre-gl', '@maptiler/sdk'],
-          'motion': ['framer-motion'],
-          'particles': ['@tsparticles/react', '@tsparticles/slim'],
-          'icons': ['lucide-react'],
+export default defineConfig(({ mode }) => {
+  // Read here, in Node, and never exposed to client code: it has no VITE_ prefix.
+  const recruitflowToken = loadEnv(mode, process.cwd(), 'RECRUITFLOW_').RECRUITFLOW_TOKEN
+
+  return {
+    plugins: [react(), inlineLoadingCss()],
+    server: {
+      port: 3000,
+      open: true,
+      // In dev, proxy the PHP API to the live server so /admin works locally.
+      proxy: {
+        // With RECRUITFLOW_TOKEN in .env.development.local, careers listings come straight
+        // from RecruitFlow; without it they come from the live site's website-jobs.php.
+        ...(recruitflowToken && {
+          '/api/website-jobs.php': {
+            target: 'https://recruitflow-production-c0ca1795.up.railway.app',
+            changeOrigin: true,
+            rewrite: () => '/api/website/jobs',
+            headers: { Authorization: `Bearer ${recruitflowToken}` },
+          },
+        }),
+        '/api': {
+          target: 'https://www.jsanconsulting.com',
+          changeOrigin: true,
+          secure: true,
         },
       },
     },
-  },
+    build: {
+      outDir: 'dist',
+      sourcemap: false,
+      cssCodeSplit: true,
+      chunkSizeWarningLimit: 1000,
+      assetsInlineLimit: 4096,
+      minify: 'esbuild',
+      target: 'es2020',
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'maps': ['maplibre-gl', '@maptiler/sdk'],
+            'motion': ['framer-motion'],
+            'particles': ['@tsparticles/react', '@tsparticles/slim'],
+            'icons': ['lucide-react'],
+          },
+        },
+      },
+    },
+  }
 })

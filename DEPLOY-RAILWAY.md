@@ -35,9 +35,11 @@ These are build-time variables (Vite inlines `VITE_*` at build). After changing 
 `public/api/` contains **PHP** endpoints (`blogs.php`, `jobs.php`, `auth.php`,
 `upload.php`). Railway's Node runtime cannot execute PHP, so on Railway:
 
-- The **public site works fully.** Blogs and job listings fall back to the data
-  bundled into the build (`src/data/blogs.ts`, `src/data/jobs.ts`), which is what
-  `useContent.ts` already does whenever the API is unreachable.
+- The **public site works**, apart from job listings. Blogs fall back to the data bundled
+  into the build (`src/data/blogs.ts`), which is what `useContent.ts` already does
+  whenever the API is unreachable.
+- **Job listings need PHP.** They come from RecruitFlow through `website-jobs.php`, which
+  keeps the token on the server; without it the careers page shows a "couldn't load" message.
 - **`/admin` will not work**  login, editing and uploads all need the PHP endpoints.
 
 Three ways to handle it:

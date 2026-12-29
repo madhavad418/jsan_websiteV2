@@ -35,12 +35,16 @@ const internalLinks = new Map()
 
 const browser = await puppeteer.launch({ headless: true })
 
+/** Listings are live data, so the application form is checked against a stand-in role. */
+const AUDIT_JOB = { id: 'AUDIT', title: 'Audit role', description: 'Stand-in role.', status: 'Open', openings: 1 }
+
 async function newPage(viewport) {
   const page = await browser.newPage()
   await page.setViewport({ width: viewport.width, height: viewport.height })
   await page.setRequestInterception(true)
   page.on('request', (request) => {
     const url = request.url()
+    if (url.includes('/api/website-jobs.php')) return request.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ jobs: [AUDIT_JOB] }) })
     if (url.includes('/api/')) return request.respond({ status: 200, contentType: 'application/json', body: '[]' })
     // Third parties (fonts, maps, translate widget) are out of scope and slow the run.
     if (!url.startsWith(BASE) && !url.startsWith('data:') && !url.startsWith('blob:')) return request.abort()
@@ -182,7 +186,7 @@ for (const [from, to] of [['/Services.html', '/services'], ['/services.html', '/
   }
   const contact = await formCheck('/contact', 'form[action*="formsubmit"]', 'https://formsubmit.co/info@jsanconsulting.com')
   const service = await formCheck('/services/geospatial/ai-ml-detection', 'form[action*="formsubmit"]', 'https://formsubmit.co/info@jsanconsulting.com')
-  const job = routes.find((r) => r.startsWith('/careers/'))
+  const job = `/careers/${AUDIT_JOB.id}`
   await page.goto(BASE + job, { waitUntil: 'domcontentloaded' })
   await settle(page)
   // The application form may sit behind an "Apply" button.

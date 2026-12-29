@@ -11,6 +11,8 @@ import type { LinkedInPost, NewsUpdate } from '../data/newsUpdates'
  */
 const RAW_BASE = import.meta.env.VITE_API_BASE || '/api'
 const BASE = RAW_BASE.endsWith('/') ? RAW_BASE.slice(0, -1) : RAW_BASE
+/** Shared by the modules that read one endpoint each. */
+export const API_BASE = BASE
 const TOKEN_KEY = 'jsan_admin_token'
 
 export const getToken = (): string | null => localStorage.getItem(TOKEN_KEY)
