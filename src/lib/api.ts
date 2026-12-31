@@ -92,6 +92,34 @@ export async function deleteJob(id: string): Promise<{ ok: boolean }> {
   return (await authed(`${BASE}/jobs.php?delete=1&id=${encodeURIComponent(id)}`, { method: 'POST' })).json()
 }
 
+/* ---------- visitor statistics ---------- */
+export type VisitStats = {
+  year: number
+  years: number[]
+  since: string | null
+  today: { visitors: number; views: number }
+  total: { visitors: number; visits: number; views: number }
+  months: { month: string; visitors: number; visits: number; views: number }[]
+  pages: { path: string; views: number }[]
+}
+
+/** Fire and forget: a failed count must never affect the page. */
+export function recordVisit(visit: { path: string; newDay: boolean; newMonth: boolean; newYear: boolean }) {
+  fetch(`${BASE}/visits.php`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(visit),
+    keepalive: true,
+  }).catch(() => {})
+}
+
+export async function fetchVisitStats(year?: number): Promise<VisitStats> {
+  const res = await authed(`${BASE}/visits.php${year ? `?year=${year}` : ''}`)
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || 'Failed to load visitor statistics')
+  return data
+}
+
 async function newsResponse<T>(response: Response): Promise<T> {
   const data = await response.json()
   if (!response.ok) throw new Error(data.error || 'News update request failed')

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Blog, BlogBlock } from '../../data/blogs'
 import type { Job } from '../../data/jobs'
 import NewsUpdates from './NewsUpdates'
+import Visitors from './Visitors'
 import {
   isLoggedIn, login, clearToken,
   fetchBlogs, fetchJobs, saveBlog, deleteBlog, saveJob, deleteJob, uploadImage,
@@ -393,7 +394,7 @@ function JobForm({ initial, onSaved, onCancel }: { initial: Job | null; onSaved:
 /* -------------------------------- dashboard ------------------------------- */
 export default function AdminApp() {
   const [authed, setAuthed] = useState(isLoggedIn())
-  const [tab, setTab] = useState<'jobs' | 'blogs' | 'news'>('jobs')
+  const [tab, setTab] = useState<'jobs' | 'blogs' | 'news' | 'visitors'>('jobs')
   const [jobs, setJobs] = useState<Job[]>([])
   const [blogs, setBlogs] = useState<Blog[]>([])
   const [editingJob, setEditingJob] = useState<Job | null | undefined>(undefined) // undefined = closed
@@ -437,6 +438,7 @@ export default function AdminApp() {
               <button onClick={() => setTab('jobs')} className={`${btn} ${tab === 'jobs' ? 'bg-[#0050a9] text-white' : 'bg-white text-gray-700'}`}>Jobs ({jobs.length})</button>
               <button onClick={() => setTab('blogs')} className={`${btn} ${tab === 'blogs' ? 'bg-[#0050a9] text-white' : 'bg-white text-gray-700'}`}>Blogs ({blogs.length})</button>
               <button onClick={() => setTab('news')} className={`${btn} ${tab === 'news' ? 'bg-[#0050a9] text-white' : 'bg-white text-gray-700'}`}>News updates</button>
+              <button onClick={() => setTab('visitors')} className={`${btn} ${tab === 'visitors' ? 'bg-[#0050a9] text-white' : 'bg-white text-gray-700'}`}>Visitors</button>
               <div className="flex-1" />
               {tab === 'jobs'
                 ? <button onClick={() => setEditingJob(null)} className={`${btn} bg-green-600 text-white hover:bg-green-700`}>+ New Job</button>
@@ -446,6 +448,8 @@ export default function AdminApp() {
             {loading && <p className="text-gray-500">Loading…</p>}
 
             {tab === 'news' && <NewsUpdates />}
+
+            {tab === 'visitors' && <Visitors />}
 
             {tab === 'jobs' && (
               <div className="bg-white rounded-2xl shadow divide-y">

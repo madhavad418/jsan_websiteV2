@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { capabilityPillars } from './data/capabilityPillars'
 import { deepDivePages, consolidatedCapabilityRedirects } from './data/capabilityDeepDives'
 import ScrollToTop from './components/ScrollToTop'
+import VisitCounter from './components/VisitCounter'
 import Seo from './components/Seo'
 import ProtectLogos from './components/ProtectLogos'
 import BackToTop from './components/BackToTop'
@@ -81,6 +82,7 @@ function App() {
         Skip to main content
       </a>
       <ScrollToTop />
+      <VisitCounter />
       <Seo />
       <ProtectLogos />
       <BackToTop />
